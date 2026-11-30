@@ -9,6 +9,7 @@ const TITULOS = {
   '/mapa': ['Mapa de habilidades', 'Qué comparten tus posiciones y qué las complementa'],
   '/ruta': ['Ruta de estudio', 'El orden recomendado para aprender'],
   '/recursos': ['Recursos', 'Certificaciones, libros y sitios para practicar'],
+  '/ofertas': ['Ofertas en Panamá', 'Puestos reales publicados esta semana y qué habilidades piden'],
   '/entrevistas': ['Entrevistas simuladas', 'Practica con preguntas y recibe feedback'],
   '/progreso': ['Progreso', 'Lo que ya aprendiste y lo que falta'],
   '/pareo': ['Pareo', 'Une cada definición con su término'],

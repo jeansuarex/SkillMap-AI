@@ -800,3 +800,30 @@ li.open .qa-q { background: var(--soft); }
 
 .qs-resumen .progress { flex: none; }
 .onb-steps li { white-space: nowrap; }
+
+
+/* ---------- Ofertas en Panamá ---------- */
+.of-puestos { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.of-puesto { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 13.5px; font-weight: 600; padding: 7px 12px;
+  border: 2px solid var(--line-strong); border-radius: 8px; background: var(--card); color: var(--ink); cursor: pointer; }
+.of-puesto.on { border-color: var(--c); box-shadow: inset 0 -3px 0 var(--c); }
+.of-otros { font: inherit; font-size: 13px; padding: 7px 10px; border: 2px solid var(--line-strong); border-radius: 8px; background: var(--card); color: var(--ink); }
+.of-bar { grid-template-columns: 190px 1fr 46px 140px; }
+.of-hab { text-align: left; font-weight: 600; }
+.of-tag { justify-self: start; font-size: 11.5px; }
+.of-nota { margin-top: 16px; padding-top: 12px; border-top: 1.5px solid var(--line); display: flex; gap: 6px; align-items: flex-start; }
+.of-fuentes { flex-wrap: wrap; }
+.of-n { font-size: 11px; opacity: .7; margin-left: 2px; }
+.of-lista { list-style: none; margin: 0; padding: 0; }
+.of-item { padding: 14px 0; border-bottom: 1.5px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.of-item:last-child { border-bottom: 0; padding-bottom: 0; }
+.of-top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.of-fuente { flex-shrink: 0; font-size: 11.5px; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.of-linkedin { background: #e8f0fa; color: #0a66c2; border-color: #b6cdea; }
+[data-theme='dark'] .of-linkedin { background: #13263b; color: #7fb3ea; border-color: #2a4a6e; }
+.chip.of-sabe { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-line); display: inline-flex; align-items: center; gap: 3px; }
+.of-cmd { text-align: left; font-size: 12.5px; background: var(--soft); border: 1.5px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 0; }
+@media (max-width: 900px) {
+  .of-bar { grid-template-columns: 1fr 46px; }
+  .of-bar .progress, .of-bar .of-tag { grid-column: 1 / -1; }
+}

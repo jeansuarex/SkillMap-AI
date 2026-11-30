@@ -10,7 +10,7 @@ cd backend
 uv sync                                   (la primera vez)
 uv run alembic upgrade head               (crea las tablas)
 uv run python -m app.cargar_datos         (carga el catálogo)
-uv run uvicorn app.main:app --reload      (http://localhost:8000/docs)
+uv run python -m uvicorn app.main:app --reload   (http://localhost:8000/docs)
 ```
 
 Sin `backend/.env` usa **SQLite** (`backend/skillmap.db`). Para PostgreSQL: `docker compose up -d` en la raíz y
@@ -19,7 +19,7 @@ Sin `backend/.env` usa **SQLite** (`backend/skillmap.db`). Para PostgreSQL: `doc
 Pruebas: `uv run pytest` · Linter: `uv run ruff check app tests`
 
 ### Notas de esta máquina (Windows)
-- El Python 3.12 que descarga `uv` y la DLL de `psycopg` los bloquea el **Control de aplicaciones de Windows**.
+- El Python 3.12 que descarga `uv`, la DLL de `psycopg` y `uvicorn.exe` los bloquea el **Control de aplicaciones de Windows**.
   Por eso el backend usa el **Python 3.10 del sistema** (`.python-version`) y **pg8000** (driver de PostgreSQL en Python puro).
 - Si cambian los datos del front (`src/data/`): `node scripts/exportar-datos.mjs` y otra vez `uv run python -m app.cargar_datos`.
 

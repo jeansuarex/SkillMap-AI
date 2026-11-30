@@ -1,6 +1,6 @@
 """API de SkillMap AI.
 
-Correr:  uv run uvicorn app.main:app --reload     ·   Documentación: http://localhost:8000/docs
+Correr:  uv run python -m uvicorn app.main:app --reload     ·   Documentación: http://localhost:8000/docs
 """
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware

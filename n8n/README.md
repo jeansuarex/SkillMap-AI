@@ -8,7 +8,7 @@
 1. `docker compose up -d` en la raíz (levanta PostgreSQL y n8n). Abre http://localhost:5678.
 2. Antes, define la clave: en PowerShell `$env:CLAVE_INGESTA = "una-clave-larga"`, y pon **la misma** en `backend/.env` (`CLAVE_INGESTA=...`).
 3. En n8n: **Workflows → Import from File** → `ofertas-panama.json` (también está montado en el contenedor en `/flujos`).
-4. Con el backend corriendo (`uv run uvicorn app.main:app --port 8000`), pulsa **Execute workflow** para probarlo y luego **Activate**.
+4. Con el backend corriendo (`uv run python -m uvicorn app.main:app --port 8000`), pulsa **Execute workflow** para probarlo y luego **Activate**.
 
 Por qué la búsqueda la hace el backend y no un nodo de n8n: así la clave del proveedor, las reglas para no repetir y la extracción de habilidades viven en un solo lugar y tienen pruebas (`backend/tests/test_ofertas.py`). n8n decide **cuándo** se corre y qué se hace con el resultado.
 

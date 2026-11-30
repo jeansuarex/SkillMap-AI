@@ -14,6 +14,7 @@ const SECCIONES = [
       { to: '/ruta', icon: 'route', label: 'Ruta de estudio' },
       { to: '/mapa', icon: 'map', label: 'Mapa de habilidades' },
       { to: '/recursos', icon: 'book', label: 'Recursos' },
+      { to: '/ofertas', icon: 'briefcase', label: 'Ofertas en Panamá' },
     ],
   },
   {
