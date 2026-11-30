@@ -29,6 +29,12 @@ def Sesion():
     return S
 
 
+@pytest.fixture(autouse=True)
+def sin_ia(monkeypatch):
+    """Ninguna prueba llama a un modelo real (Ollama o API): las que lo necesitan lo simulan."""
+    monkeypatch.setattr(settings, 'llm_proveedor', 'ninguno')
+
+
 @pytest.fixture
 def db(Sesion):
     with Sesion() as s:

@@ -225,3 +225,41 @@ class OfertaHabilidad(Base):
     habilidad_id: Mapped[str] = mapped_column(ForeignKey('habilidades.id', ondelete='CASCADE'), primary_key=True)
     metodo: Mapped[str] = mapped_column(String(20), default='catalogo')  # catalogo | agente
     confirmada: Mapped[bool] = mapped_column(Boolean, default=True)
+
+
+# ---------------- Entrevistas y «Explícamelo» ----------------
+
+class SesionPractica(Base):
+    """Una entrevista simulada (varias preguntas) o un «Explícamelo» (una pregunta, varios intentos).
+
+    usuario_id es opcional: mientras el front no tenga inicio de sesión, las sesiones son anónimas.
+    """
+    __tablename__ = 'sesiones_practica'
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)  # uuid
+    usuario_id: Mapped[int | None] = mapped_column(ForeignKey('usuarios.id', ondelete='CASCADE'), nullable=True, index=True)
+    modo: Mapped[str] = mapped_column(String(20))  # entrevista | explicame
+    posicion_id: Mapped[str | None] = mapped_column(ForeignKey('posiciones.id'), nullable=True)
+    idioma: Mapped[str] = mapped_column(String(2), default='es')
+    tipo: Mapped[str] = mapped_column(String(20), default='mixta')  # tecnica | conductual | mixta
+    nivel: Mapped[str] = mapped_column(String(20), default='mixto')  # basica | intermedia | avanzada | mixto
+    preguntas: Mapped[list] = mapped_column(JSON, default=list)  # ids de PreguntaEntrevista en orden
+    textos: Mapped[dict] = mapped_column(JSON, default=dict)  # id -> texto mostrado (traducido si es en inglés)
+    estado: Mapped[str] = mapped_column(String(20), default='en_curso')  # en_curso | terminada
+    creada: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=ahora)
+    terminada: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    resumen: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    turnos: Mapped[list['Turno']] = relationship(order_by='Turno.id', cascade='all, delete-orphan', lazy='selectin')
+
+
+class Turno(Base):
+    """Una respuesta evaluada (en «Explícamelo», cada intento es un turno de la misma pregunta)."""
+    __tablename__ = 'turnos'
+    id: Mapped[int] = mapped_column(primary_key=True)
+    sesion_id: Mapped[str] = mapped_column(ForeignKey('sesiones_practica.id', ondelete='CASCADE'), index=True)
+    pregunta_id: Mapped[int] = mapped_column(ForeignKey('preguntas_entrevista.id'))
+    intento: Mapped[int] = mapped_column(Integer, default=1)
+    respuesta: Mapped[str] = mapped_column(Text)
+    evaluacion: Mapped[dict] = mapped_column(JSON)
+    puntaje: Mapped[int] = mapped_column(Integer)
+    duracion_ia: Mapped[float] = mapped_column(Float, default=0.0)  # segundos (trazas)
+    fecha: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=ahora)

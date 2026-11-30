@@ -23,5 +23,14 @@ class Settings(BaseSettings):
     pais_ofertas: str = 'Panamá'
     pais_codigo: str = 'pa'
 
+    # Modelo de lenguaje para los agentes (ver app/servicios/llm.py).
+    llm_proveedor: str = 'ollama'  # ollama | openai | ninguno
+    llm_modelo: str = 'qwen2.5:3b'
+    llm_base_url: str = ''  # vacío con ollama = http://127.0.0.1:11434
+    llm_api_key: str = ''
+    llm_timeout: float = 180.0
+    # Webhook de n8n al terminar una entrevista (reporte por correo). Vacío = no se avisa.
+    n8n_webhook_entrevista: str = ''
+
 
 settings = Settings()
