@@ -22,7 +22,7 @@ export async function api(ruta, { params, ...opciones } = {}) {
     let detalle = r.statusText
     try { detalle = (await r.json()).detail || detalle } catch { /* sin cuerpo */ }
     // Vite responde 500/502 cuando el backend está apagado.
-    throw new ErrorApi(r.status >= 500 ? 'El backend no responde.' : detalle, r.status)
+    throw new ErrorApi(r.status >= 500 ? 'El backend no responde (¿está corriendo en el puerto 8000?).' : detalle, r.status)
   }
   return r.status === 204 ? null : r.json()
 }

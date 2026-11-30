@@ -125,7 +125,10 @@ def _con_ia(p: models.PreguntaEntrevista, respuesta: str, idioma: str) -> dict:
         # como cubierto si lo detecta el modelo O la comprobación por palabras clave. Si hubo que corregir
         # al modelo, su comentario puede contradecir la nota, así que se reemplaza por uno armado aquí.
         aprox = [cubre_aprox(x, respuesta) for x in p.puntos]
-        union = [a or b for a, b in zip(datos['cubiertos'], aprox)]
+        # Y al revés: también inventan cobertura (probado: una respuesta genérica sin contenido sacó 85/100).
+        # No se acepta que un punto está cubierto si la respuesta no comparte casi ninguna palabra clave con él.
+        apoyo = [cubre_aprox(x, respuesta, umbral=0.15) for x in p.puntos]
+        union = [(ia and ok) or b for ia, ok, b in zip(datos['cubiertos'], apoyo, aprox)]
         ejemplo = datos['tiene_ejemplo'] or bool(_EJEMPLO.search(normalizar(respuesta)))
         if union != datos['cubiertos'] or ejemplo != datos['tiene_ejemplo']:
             datos['cubiertos'], datos['tiene_ejemplo'] = union, ejemplo

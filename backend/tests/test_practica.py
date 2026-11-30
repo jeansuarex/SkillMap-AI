@@ -73,7 +73,7 @@ def test_evaluador_con_ia_calcula_las_notas(monkeypatch, pregunta):
     n = len(pregunta.puntos)
     _modelo_falso(monkeypatch, {'cubiertos': [True] * n, 'errores_cometidos': [], 'claridad': 5, 'tiene_ejemplo': True,
                                 'comentario': 'Muy bien.', 'pista': ''})
-    ev = evaluador.evaluar(pregunta, 'una respuesta completa')
+    ev = evaluador.evaluar(pregunta, ' '.join(pregunta.puntos))  # la respuesta sí contiene los puntos
     assert ev['metodo'] == 'ia' and ev['notas'] == {'exactitud': 5, 'completitud': 5, 'claridad': 5, 'ejemplo': 4}
     assert ev['puntaje'] == 95 and ev['comentario'] == 'Muy bien.'
 
@@ -95,6 +95,15 @@ def test_corrige_al_modelo_cuando_no_ve_un_punto(monkeypatch, pregunta):
     ev = evaluador.evaluar(pregunta, pregunta.puntos[0])
     assert pregunta.puntos[0] in ev['bien']
     assert ev['comentario'] != 'No mencionas nada de lo importante.'  # se quita el comentario contradictorio
+
+
+def test_no_acepta_cobertura_inventada(monkeypatch, pregunta):
+    """Caso real con qwen2.5:3b: una respuesta genérica sin contenido sacó 85/100."""
+    n = len(pregunta.puntos)
+    _modelo_falso(monkeypatch, {'cubiertos': [True] * n, 'claridad': 3, 'tiene_ejemplo': True, 'comentario': 'Excelente.'})
+    ev = evaluador.evaluar(pregunta, 'Lo explicaría con un ejemplo concreto de mi experiencia y mencionaría los conceptos principales.')
+    assert ev['bien'] == [] and ev['notas']['completitud'] == 1 and ev['puntaje'] < 60
+    assert ev['comentario'] != 'Excelente.'
 
 
 def test_json_invalido_cae_a_aproximado(monkeypatch, pregunta):

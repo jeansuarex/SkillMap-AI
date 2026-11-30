@@ -156,7 +156,7 @@ function Entrevista() {
               {sesion.preguntaActual && (
                 <>
                   <Mensaje quien={T[sesion.idioma].entrevistador} tipo="bot" pregunta={sesion.preguntaActual}>{sesion.preguntaActual.texto}</Mensaje>
-                  {!cargando && <Respuesta key={sesion.preguntaActual.id} placeholder={T[sesion.idioma].placeholder} onEnviar={responder} />}
+                  <Respuesta key={sesion.preguntaActual.id} placeholder={T[sesion.idioma].placeholder} onEnviar={responder} ocupado={!!cargando} />
                 </>
               )}
               {!sesion.preguntaActual && sesion.estado === 'en_curso' && !cargando && (
@@ -166,7 +166,7 @@ function Entrevista() {
             </>
           )}
           {cargando && <p className="ent-cargando"><span className="ent-spin" /> {cargando}</p>}
-          {error && <p className="ent-error">{error}</p>}
+          {error && <p className="ent-error">{error} Tu respuesta sigue en la caja: vuelve a enviarla.</p>}
         </div>
       </div>
     </div>
@@ -182,16 +182,17 @@ function Mensaje({ quien, tipo, pregunta, children }) {
   )
 }
 
-function Respuesta({ placeholder, onEnviar, boton = 'Enviar' }) {
+// Si el envío falla, el texto se queda en la caja para reenviarlo (no se pierde la respuesta).
+function Respuesta({ placeholder, onEnviar, boton = 'Enviar', ocupado = false }) {
   const [texto, setTexto] = useState('')
   const ref = useRef(null)
   useEffect(() => { ref.current?.focus() }, [])
-  const enviar = () => texto.trim() && onEnviar(texto.trim())
+  const enviar = () => !ocupado && texto.trim() && onEnviar(texto.trim())
   return (
     <div className="ent-respuesta">
-      <textarea ref={ref} rows={5} value={texto} placeholder={placeholder} onChange={(e) => setTexto(e.target.value)}
+      <textarea ref={ref} rows={5} value={texto} placeholder={placeholder} readOnly={ocupado} onChange={(e) => setTexto(e.target.value)}
         onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) enviar() }} />
-      <button className="btn btn-primary" onClick={enviar} disabled={!texto.trim()}><Icon name="arrow" size={16} /> {boton}</button>
+      <button className="btn btn-primary" onClick={enviar} disabled={ocupado || !texto.trim()}><Icon name="arrow" size={16} /> {boton}</button>
     </div>
   )
 }
@@ -324,8 +325,8 @@ function Explicame() {
               <Feedback ev={t.evaluacion} />
             </div>
           ))}
-          {sesion?.preguntaActual && !cargando && (
-            <Respuesta key={sesion.turnos.length} boton={sesion.turnos.length ? `Intento ${sesion.turnos.length + 1}` : 'Enviar'}
+          {sesion?.preguntaActual && (
+            <Respuesta key={sesion.turnos.length} boton={sesion.turnos.length ? `Intento ${sesion.turnos.length + 1}` : 'Enviar'} ocupado={!!cargando}
               placeholder={sesion.turnos.length ? 'Mejora tu explicación con el feedback…' : 'Explícalo con tus palabras…'} onEnviar={intentar} />
           )}
           {sesion?.estado === 'en_curso' && !sesion.preguntaActual && !cargando && <button className="btn btn-primary ent-fin" onClick={cerrar}>Ver la respuesta modelo</button>}
@@ -339,7 +340,7 @@ function Explicame() {
             </div>
           )}
           {cargando && <p className="ent-cargando"><span className="ent-spin" /> {cargando}</p>}
-          {error && <p className="ent-error">{error}</p>}
+          {error && <p className="ent-error">{error} Tu respuesta sigue en la caja: vuelve a enviarla.</p>}
         </div>
       </div>
     </div>
