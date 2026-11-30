@@ -2,18 +2,26 @@
 
 ## Dónde estamos ahora
 
-**Fase actual: backend.** (2026-11-30)
+**Fase actual: backend + IA.** (2026-11-30, 5 a. m.)
 
-El backend con FastAPI ya está hecho y probado (`backend/`, 43 pruebas que pasan): catálogo, plan, cuentas con JWT,
-progreso del usuario y **ofertas de empleo de Panamá**. **El front todavía no está conectado**: sigue usando `src/data/` y `localStorage`.
-Tampoco hay IA todavía.
+Funcionan de punta a punta (backend + página, probado en el navegador):
+- **Ofertas en Panamá** (menú Mi plan): 42 ofertas reales de Google Jobs (SerpApi), por fuente, con "qué piden las empresas".
+- **Entrevistas simuladas** y **«Explícamelo»** (menú Práctica): Agente Entrevistador + Agente Evaluador con rúbrica, ES/EN,
+  guardrails, IA local con Ollama (`qwen2.5:3b`, ~15-30 s por respuesta). Sin IA, evaluación aproximada.
+
+El resto del front (plan, progreso, objetivos) sigue usando `src/data/` y `localStorage`. El registro/inicio de sesión va AL FINAL.
+Backend: 67 pruebas que pasan.
+
+**Para correr todo:** terminal 1 `cd backend` → `uv run python -m uvicorn app.main:app --port 8000 --reload`;
+terminal 2 `npm run dev`. Ollama tiene que estar abierto para la IA.
 
 La revisión de contenido (preguntas de entrevista, precios) sigue pendiente y se puede hacer en paralelo.
 
 ## 0. Necesito algo tuyo (lo dejé listo hasta donde pude)
 
 - [ ] **Elegir dónde corre PostgreSQL.** Recomendado: instalar **Docker Desktop** y correr `docker compose up -d` (levanta PostgreSQL con pgvector y n8n). Mientras tanto el backend usa **SQLite** y funciona igual. Otras opciones: PostgreSQL instalado en Windows (+ ChromaDB para el RAG) o Neon/Supabase en la nube
-- [ ] **Clave de Google Jobs**: registrarte gratis en **JSearch** (RapidAPI) o **SerpApi**, poner la clave en `backend/.env` (ver `backend/.env.example`) y probar `POST /api/ofertas/ingestar?puestos=ds`. Los clientes de los dos proveedores (`backend/app/servicios/proveedores.py`) están escritos según su documentación pero **no se han probado con una clave real**
+- [x] ~~Clave de Google Jobs~~: SerpApi listo (plan gratis, 250 búsquedas/mes; van 13). La clave está en `backend/.env`. JSearch sigue sin probar
+- [ ] **¿Modelo en la nube para la IA?** `qwen2.5:3b` en la laptop sirve para la demo, pero a veces no ve puntos que sí están (ya lo corrige el código con las palabras clave). Para mejor calidad y velocidad: crear una clave gratis en **Groq** (console.groq.com) y poner en `backend/.env`: `LLM_PROVEEDOR=openai`, `LLM_BASE_URL=https://api.groq.com/openai/v1`, `LLM_API_KEY=...`, `LLM_MODELO=llama-3.3-70b-versatile`. No hay que cambiar código
 - [ ] **Abrir el diagrama nuevo** `docs/SkillMap_AI_Arquitectura_v2.drawio` (copia también en Descargas) en draw.io y acomodar lo que haga falta: lo generé con un script y no pude verlo. Las flechas nuevas (servicio de ofertas → Google Jobs y → PostgreSQL) cruzan varias columnas. El original quedó igual. Falta copiarlo a `Universidad\Topicos\Proyecto_SkillMap\` si ese es el oficial
 - [ ] **Subir a GitHub**: el repositorio local ya existe (rama `main`). Falta crear el repositorio en GitHub y hacer `git push`
 - [ ] **n8n**: con Docker listo, importar `n8n/ofertas-panama.json` y probarlo (instrucciones en `n8n/README.md`). No se ha probado en un n8n real
@@ -21,6 +29,21 @@ La revisión de contenido (preguntas de entrevista, precios) sigue pendiente y s
 - [ ] **Decidir cómo se gana "Dominada"** (sigue en la sección 2). El backend ya guarda `fuente` y `puntaje` para cualquiera de las opciones
 
 ---
+
+## 0b. IA: lo que falta (en orden)
+
+- [x] Simulador de entrevistas (backend `routers/practica.py` + página `Entrevistas.jsx`): elige preguntas variadas por área, traduce al inglés con IA, evalúa con rúbrica (exactitud, completitud, claridad, ejemplo) + inglés, resumen con "para repasar"
+- [x] «Explícamelo»: una pregunta, hasta 5 intentos, comparación con el intento anterior, pista sin respuesta, cierre con evolución y respuesta modelo
+- [x] Guardrails (Lab 11): detección de prompt injection, respuesta delimitada como DATO, salida JSON validada con Pydantic y recortada a rango; si hay inyección la nota máxima es 2
+- [x] Proveedor de LLM intercambiable (`servicios/llm.py`): Ollama, API compatible con OpenAI (Groq/Gemini) o ninguno
+- [ ] **Servidor MCP** (Labs 7 y 16): `catalogo_habilidades`, `buscar_ofertas`, `recursos_estudio`, `banco_preguntas` (solo lectura)
+- [ ] **Agente de Habilidades**: explica una habilidad según tu nivel (botón en el modal de cada habilidad)
+- [ ] **RAG** (Lab 6): embeddings con `nomic-embed-text` (ya está en Ollama) sobre preguntas, temas y ofertas
+- [ ] **Agente Planificador** (ruta con recursos concretos) y **Agente Analista** (cualquier puesto que escriba el usuario)
+- [ ] Coordinador multiagente (Labs 8 y 16) y trazas de los agentes (hoy se guarda la duración de cada llamada en `turnos.duracion_ia`)
+- [ ] Historial de entrevistas en Progreso (hoy las sesiones son anónimas porque no hay inicio de sesión en el front)
+- [ ] Ofertas: Ingeniero Cloud falló 2 veces por tiempo de espera de SerpApi (solo hay 1) y Quant Developer devolvió 0. Probar consultas en inglés ("Cloud Engineer Panama", "Quantitative Developer Panama")
+- [ ] Botón «Practicar con Explícamelo» desde el modal de cada habilidad o desde "Para repasar" del resumen
 
 ## 1. Lo que sigue (en orden)
 
