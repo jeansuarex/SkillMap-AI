@@ -186,3 +186,31 @@ def test_explicame_maximo_de_intentos(client):
 def test_estado_ia(client):
     e = client.get('/api/ia/estado').json()
     assert e['disponible'] is False and e['proveedor'] == 'ninguno'
+
+
+def test_cadena_de_respaldo(monkeypatch):
+    """Groq falla (sin internet o límite) → responde Ollama. Fallan los dos → LLMNoDisponible (y el evaluador usa el aproximado)."""
+    from app.config import settings
+    monkeypatch.setattr(settings, 'llm_proveedor', 'openai,ollama')
+
+    def nube_caida(m, e):
+        raise llm.LLMNoDisponible('429 límite')
+
+    monkeypatch.setitem(llm._PROVEEDORES, 'openai', nube_caida)
+    monkeypatch.setitem(llm._PROVEEDORES, 'ollama', lambda m, e: '{"ok": true}')
+    assert llm.chat_json([{'role': 'user', 'content': 'x'}], {}) == {'ok': True}
+    assert llm.chat_json.ultimo_proveedor == 'ollama'
+
+    monkeypatch.setitem(llm._PROVEEDORES, 'ollama', lambda m, e: 'esto no es json')
+    with pytest.raises(llm.LLMNoDisponible) as e:
+        llm.chat_json([{'role': 'user', 'content': 'x'}], {})
+    assert 'openai' in str(e.value) and 'ollama' in str(e.value)
+
+
+def test_estado_muestra_la_cadena(monkeypatch):
+    from app.config import settings
+    monkeypatch.setattr(settings, 'llm_proveedor', 'openai,ollama')
+    monkeypatch.setattr(settings, 'llm_api_key', '')
+    monkeypatch.setattr(llm, '_estado_ollama', lambda: {'proveedor': 'ollama', 'modelo': 'qwen2.5:3b', 'disponible': True, 'detalle': 'local'})
+    e = llm.estado()
+    assert e['proveedor'] == 'ollama' and [x['proveedor'] for x in e['cadena']] == ['openai', 'ollama']

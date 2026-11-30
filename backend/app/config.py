@@ -24,10 +24,16 @@ class Settings(BaseSettings):
     pais_codigo: str = 'pa'
 
     # Modelo de lenguaje para los agentes (ver app/servicios/llm.py).
-    llm_proveedor: str = 'ollama'  # ollama | openai | ninguno
-    llm_modelo: str = 'qwen2.5:3b'
-    llm_base_url: str = ''  # vacío con ollama = http://127.0.0.1:11434
+    # Cadena de respaldo, en orden: si el primero falla (sin internet, límite, caído) se usa el siguiente.
+    # Ej.: 'openai,ollama' = Groq en la nube y, si falla, Ollama local. 'ninguno' = sin IA.
+    llm_proveedor: str = 'ollama'
+    # API compatible con OpenAI (Groq, Gemini, OpenAI…)
+    llm_modelo: str = ''
+    llm_base_url: str = ''
     llm_api_key: str = ''
+    # Ollama (local)
+    ollama_modelo: str = 'qwen2.5:3b'
+    ollama_url: str = 'http://127.0.0.1:11434'
     llm_timeout: float = 180.0
     # Webhook de n8n al terminar una entrevista (reporte por correo). Vacío = no se avisa.
     n8n_webhook_entrevista: str = ''
