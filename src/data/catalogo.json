@@ -1,0 +1,595 @@
+{
+  "habilidades": {
+    "python": {
+      "nombre": "Python",
+      "cat": "Programación",
+      "nivel": 1,
+      "horas": 30,
+      "req": []
+    },
+    "sql": {
+      "nombre": "SQL",
+      "cat": "Datos",
+      "nivel": 1,
+      "horas": 20,
+      "req": []
+    },
+    "git": {
+      "nombre": "Git y GitHub",
+      "cat": "Herramientas",
+      "nivel": 1,
+      "horas": 8,
+      "req": []
+    },
+    "linux": {
+      "nombre": "Linux y terminal",
+      "cat": "Herramientas",
+      "nivel": 1,
+      "horas": 10,
+      "req": []
+    },
+    "estadistica": {
+      "nombre": "Estadística",
+      "cat": "Matemáticas",
+      "nivel": 1,
+      "horas": 30,
+      "req": []
+    },
+    "algebra": {
+      "nombre": "Álgebra lineal",
+      "cat": "Matemáticas",
+      "nivel": 2,
+      "horas": 20,
+      "req": []
+    },
+    "pandas": {
+      "nombre": "Pandas y NumPy",
+      "cat": "Datos",
+      "nivel": 2,
+      "horas": 20,
+      "req": [
+        "python"
+      ]
+    },
+    "visualizacion": {
+      "nombre": "Visualización de datos",
+      "cat": "Datos",
+      "nivel": 2,
+      "horas": 12,
+      "req": [
+        "pandas"
+      ]
+    },
+    "excel": {
+      "nombre": "Excel avanzado",
+      "cat": "Datos",
+      "nivel": 1,
+      "horas": 10,
+      "req": []
+    },
+    "powerbi": {
+      "nombre": "Power BI / Tableau",
+      "cat": "Datos",
+      "nivel": 2,
+      "horas": 15,
+      "req": [
+        "sql"
+      ]
+    },
+    "ml": {
+      "nombre": "Machine Learning",
+      "cat": "IA",
+      "nivel": 2,
+      "horas": 40,
+      "req": [
+        "pandas",
+        "estadistica"
+      ]
+    },
+    "dl": {
+      "nombre": "Deep Learning",
+      "cat": "IA",
+      "nivel": 3,
+      "horas": 40,
+      "req": [
+        "ml",
+        "algebra"
+      ]
+    },
+    "mlops": {
+      "nombre": "MLOps",
+      "cat": "IA",
+      "nivel": 3,
+      "horas": 25,
+      "req": [
+        "ml",
+        "docker"
+      ]
+    },
+    "llm": {
+      "nombre": "LLMs y RAG",
+      "cat": "IA",
+      "nivel": 3,
+      "horas": 25,
+      "req": [
+        "python",
+        "ml"
+      ]
+    },
+    "modelado": {
+      "nombre": "Modelado de datos",
+      "cat": "Datos",
+      "nivel": 2,
+      "horas": 15,
+      "req": [
+        "sql"
+      ]
+    },
+    "etl": {
+      "nombre": "ETL / ELT",
+      "cat": "Ingeniería",
+      "nivel": 2,
+      "horas": 20,
+      "req": [
+        "sql",
+        "python"
+      ]
+    },
+    "airflow": {
+      "nombre": "Orquestación (Airflow)",
+      "cat": "Ingeniería",
+      "nivel": 3,
+      "horas": 15,
+      "req": [
+        "etl"
+      ]
+    },
+    "spark": {
+      "nombre": "Apache Spark",
+      "cat": "Ingeniería",
+      "nivel": 3,
+      "horas": 25,
+      "req": [
+        "python",
+        "sql"
+      ]
+    },
+    "cloud": {
+      "nombre": "Cloud (AWS / GCP / Azure)",
+      "cat": "Infraestructura",
+      "nivel": 2,
+      "horas": 25,
+      "req": [
+        "linux"
+      ]
+    },
+    "docker": {
+      "nombre": "Docker",
+      "cat": "Infraestructura",
+      "nivel": 2,
+      "horas": 12,
+      "req": [
+        "linux"
+      ]
+    },
+    "kubernetes": {
+      "nombre": "Kubernetes",
+      "cat": "Infraestructura",
+      "nivel": 3,
+      "horas": 25,
+      "req": [
+        "docker"
+      ]
+    },
+    "cicd": {
+      "nombre": "CI/CD",
+      "cat": "Infraestructura",
+      "nivel": 2,
+      "horas": 12,
+      "req": [
+        "git"
+      ]
+    },
+    "apis": {
+      "nombre": "APIs REST",
+      "cat": "Programación",
+      "nivel": 2,
+      "horas": 15,
+      "req": []
+    },
+    "backend": {
+      "nombre": "FastAPI (backend)",
+      "cat": "Programación",
+      "nivel": 2,
+      "horas": 20,
+      "req": [
+        "apis"
+      ]
+    },
+    "testing": {
+      "nombre": "Pruebas automatizadas",
+      "cat": "Programación",
+      "nivel": 2,
+      "horas": 10,
+      "req": []
+    },
+    "htmlcss": {
+      "nombre": "HTML y CSS",
+      "cat": "Frontend",
+      "nivel": 1,
+      "horas": 20,
+      "req": []
+    },
+    "javascript": {
+      "nombre": "JavaScript",
+      "cat": "Frontend",
+      "nivel": 1,
+      "horas": 30,
+      "req": [
+        "htmlcss"
+      ]
+    },
+    "react": {
+      "nombre": "React",
+      "cat": "Frontend",
+      "nivel": 2,
+      "horas": 30,
+      "req": [
+        "javascript"
+      ]
+    },
+    "redes": {
+      "nombre": "Redes",
+      "cat": "Seguridad",
+      "nivel": 1,
+      "horas": 20,
+      "req": []
+    },
+    "seguridad": {
+      "nombre": "Fundamentos de seguridad",
+      "cat": "Seguridad",
+      "nivel": 2,
+      "horas": 25,
+      "req": [
+        "redes",
+        "linux"
+      ]
+    },
+    "comunicacion": {
+      "nombre": "Comunicación de resultados",
+      "cat": "Blandas",
+      "nivel": 1,
+      "horas": 6,
+      "req": []
+    },
+    "negocio": {
+      "nombre": "Entendimiento del negocio",
+      "cat": "Blandas",
+      "nivel": 1,
+      "horas": 6,
+      "req": []
+    },
+    "almacen": {
+      "nombre": "Data Warehouse y Lakehouse",
+      "cat": "Datos",
+      "nivel": 2,
+      "horas": 15,
+      "req": [
+        "sql",
+        "modelado"
+      ]
+    },
+    "typescript": {
+      "nombre": "TypeScript",
+      "cat": "Programación",
+      "nivel": 2,
+      "horas": 15,
+      "req": [
+        "javascript"
+      ]
+    },
+    "accesibilidad": {
+      "nombre": "Accesibilidad web",
+      "cat": "Frontend",
+      "nivel": 2,
+      "horas": 10,
+      "req": [
+        "htmlcss"
+      ]
+    },
+    "terraform": {
+      "nombre": "Terraform (IaC)",
+      "cat": "Infraestructura",
+      "nivel": 2,
+      "horas": 15,
+      "req": [
+        "cloud",
+        "git"
+      ]
+    },
+    "monitoreo": {
+      "nombre": "Monitoreo y observabilidad",
+      "cat": "Infraestructura",
+      "nivel": 2,
+      "horas": 12,
+      "req": [
+        "linux",
+        "docker"
+      ]
+    },
+    "windows": {
+      "nombre": "Windows y Active Directory",
+      "cat": "Infraestructura",
+      "nivel": 2,
+      "horas": 15,
+      "req": [
+        "redes"
+      ]
+    },
+    "siem": {
+      "nombre": "SIEM y detección",
+      "cat": "Seguridad",
+      "nivel": 2,
+      "horas": 20,
+      "req": [
+        "seguridad",
+        "redes"
+      ]
+    },
+    "pentesting": {
+      "nombre": "Hacking ético (pentesting)",
+      "cat": "Seguridad",
+      "nivel": 3,
+      "horas": 25,
+      "req": [
+        "seguridad",
+        "linux",
+        "redes"
+      ]
+    },
+    "cpp": {
+      "nombre": "C++ moderno",
+      "cat": "Programación",
+      "nivel": 2,
+      "horas": 60,
+      "req": [
+        "algoritmos"
+      ]
+    },
+    "algoritmos": {
+      "nombre": "Algoritmos y estructuras",
+      "cat": "Programación",
+      "nivel": 2,
+      "horas": 40,
+      "req": [
+        "python"
+      ]
+    },
+    "probabilidad": {
+      "nombre": "Probabilidad y estocástica",
+      "cat": "Matemáticas",
+      "nivel": 2,
+      "horas": 40,
+      "req": [
+        "estadistica"
+      ]
+    },
+    "finanzas": {
+      "nombre": "Finanzas cuantitativas",
+      "cat": "Finanzas",
+      "nivel": 2,
+      "horas": 35,
+      "req": [
+        "probabilidad"
+      ]
+    },
+    "series": {
+      "nombre": "Series de tiempo",
+      "cat": "Datos",
+      "nivel": 2,
+      "horas": 25,
+      "req": [
+        "estadistica",
+        "pandas"
+      ]
+    },
+    "backtesting": {
+      "nombre": "Backtesting",
+      "cat": "Finanzas",
+      "nivel": 3,
+      "horas": 25,
+      "req": [
+        "finanzas",
+        "series",
+        "pandas"
+      ]
+    }
+  },
+  "posiciones": [
+    {
+      "id": "ds",
+      "nombre": "Científico de datos",
+      "resumen": "Analiza datos y crea modelos para predecir y explicar.",
+      "color": "#3d5a80",
+      "habilidades": [
+        "python",
+        "sql",
+        "estadistica",
+        "algebra",
+        "pandas",
+        "visualizacion",
+        "ml",
+        "dl",
+        "git",
+        "comunicacion",
+        "negocio"
+      ]
+    },
+    {
+      "id": "de",
+      "nombre": "Ingeniero de datos",
+      "resumen": "Construye los sistemas que mueven y preparan los datos.",
+      "color": "#2a8c82",
+      "habilidades": [
+        "python",
+        "sql",
+        "modelado",
+        "etl",
+        "almacen",
+        "airflow",
+        "spark",
+        "cloud",
+        "docker",
+        "git",
+        "linux"
+      ]
+    },
+    {
+      "id": "da",
+      "nombre": "Analista de datos",
+      "resumen": "Convierte datos en reportes y decisiones de negocio.",
+      "color": "#7d8f4e",
+      "habilidades": [
+        "sql",
+        "excel",
+        "powerbi",
+        "estadistica",
+        "python",
+        "pandas",
+        "visualizacion",
+        "modelado",
+        "comunicacion",
+        "negocio"
+      ]
+    },
+    {
+      "id": "mle",
+      "nombre": "Ingeniero de Machine Learning",
+      "resumen": "Lleva los modelos de IA a producción.",
+      "color": "#7a5c99",
+      "habilidades": [
+        "python",
+        "pandas",
+        "sql",
+        "ml",
+        "dl",
+        "llm",
+        "mlops",
+        "apis",
+        "docker",
+        "cloud",
+        "git",
+        "testing"
+      ]
+    },
+    {
+      "id": "be",
+      "nombre": "Desarrollador backend",
+      "resumen": "Programa la lógica, las APIs y las bases de datos.",
+      "color": "#b8823a",
+      "habilidades": [
+        "python",
+        "sql",
+        "modelado",
+        "apis",
+        "backend",
+        "testing",
+        "git",
+        "linux",
+        "docker",
+        "cicd"
+      ]
+    },
+    {
+      "id": "fe",
+      "nombre": "Desarrollador frontend",
+      "resumen": "Crea las interfaces que usan las personas.",
+      "color": "#ad5672",
+      "habilidades": [
+        "htmlcss",
+        "javascript",
+        "typescript",
+        "react",
+        "accesibilidad",
+        "apis",
+        "testing",
+        "git",
+        "comunicacion"
+      ]
+    },
+    {
+      "id": "devops",
+      "nombre": "Ingeniero DevOps",
+      "resumen": "Automatiza despliegues e infraestructura.",
+      "color": "#5c6b73",
+      "habilidades": [
+        "linux",
+        "git",
+        "redes",
+        "python",
+        "docker",
+        "kubernetes",
+        "cicd",
+        "cloud",
+        "terraform",
+        "monitoreo"
+      ]
+    },
+    {
+      "id": "sec",
+      "nombre": "Analista de ciberseguridad",
+      "resumen": "Protege sistemas y detecta amenazas.",
+      "color": "#a8453a",
+      "habilidades": [
+        "redes",
+        "linux",
+        "windows",
+        "seguridad",
+        "python",
+        "siem",
+        "pentesting",
+        "cloud",
+        "comunicacion"
+      ]
+    },
+    {
+      "id": "cloud",
+      "nombre": "Ingeniero Cloud",
+      "resumen": "Diseña y opera la infraestructura en la nube.",
+      "color": "#3f7fa6",
+      "habilidades": [
+        "linux",
+        "redes",
+        "git",
+        "python",
+        "cloud",
+        "seguridad",
+        "terraform",
+        "docker",
+        "kubernetes",
+        "cicd",
+        "monitoreo"
+      ]
+    },
+    {
+      "id": "quant",
+      "nombre": "Quant Developer",
+      "resumen": "Programa modelos y sistemas de trading y riesgo.",
+      "color": "#4f6b4a",
+      "habilidades": [
+        "cpp",
+        "python",
+        "algoritmos",
+        "probabilidad",
+        "estadistica",
+        "algebra",
+        "finanzas",
+        "series",
+        "backtesting",
+        "pandas",
+        "git",
+        "linux"
+      ]
+    }
+  ]
+}

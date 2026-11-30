@@ -1,0 +1,268 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Arquitectura SkillMap AI" id="skillmap">
+    <mxGraphModel dx="2625" dy="500" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1060" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c11" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;" value="&lt;b style=&quot;font-size:24px&quot;&gt;SkillMap AI&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px;color:#555&quot;&gt;Arquitectura de alto nivel · plataforma web con agentes de IA generativa · v2 (2026-11-30)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="1560" x="110" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#DAE8FC;strokeColor=#3B6CB0;strokeWidth=2;fontSize=11;fontFamily=Helvetica;" value="&lt;b&gt;Usuario&lt;/b&gt;&lt;br&gt;estudiante / profesional" vertex="1">
+          <mxGeometry height="80" width="60" x="20" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#3B6CB0;strokeWidth=1.5;verticalAlign=top;align=center;spacingTop=6;fontSize=14;fontColor=#3B6CB0;fontFamily=Helvetica;" value="&lt;b&gt;1 · Presentación&lt;/b&gt;" vertex="1">
+          <mxGeometry height="670" width="220" x="110" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#EEF4FC;strokeColor=#3B6CB0;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="&lt;b&gt;Frontend Web&lt;br&gt;React + Vite&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#8a8a8a&quot;&gt;SPA responsive&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="180" x="130" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3B6CB0;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="Registro y objetivos&lt;br&gt;(hasta 3 puestos meta)" vertex="1">
+          <mxGeometry height="52" width="180" x="130" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3B6CB0;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="Explorar puestos&lt;br&gt;comparar · mapa de habilidades" vertex="1">
+          <mxGeometry height="52" width="180" x="130" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3B6CB0;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="Ruta de estudio&lt;br&gt;por fases y prerrequisitos" vertex="1">
+          <mxGeometry height="52" width="180" x="130" y="325" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3B6CB0;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="Simulador de entrevistas&lt;br&gt;(texto / voz · ES / EN)" vertex="1">
+          <mxGeometry height="52" width="180" x="130" y="565" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3B6CB0;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="Panel de progreso&lt;br&gt;y feedback" vertex="1">
+          <mxGeometry height="52" width="180" x="130" y="685" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#3E8A3A;strokeWidth=1.5;verticalAlign=top;align=center;spacingTop=6;fontSize=14;fontColor=#3E8A3A;fontFamily=Helvetica;" value="&lt;b&gt;2 · Backend / API&lt;/b&gt;" vertex="1">
+          <mxGeometry height="670" width="220" x="370" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#EEF7EE;strokeColor=#3E8A3A;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="&lt;b&gt;API REST&lt;br&gt;FastAPI (Python)&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#8a8a8a&quot;&gt;SQLAlchemy · Alembic · pytest&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="65" width="180" x="390" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3E8A3A;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="Autenticación y perfil&lt;br&gt;(JWT)" vertex="1">
+          <mxGeometry height="45" width="180" x="390" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3E8A3A;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="Guardrails de entrada&lt;br&gt;anti prompt-injection · allowlist&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#8a8a8a&quot;&gt;Lab 11&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="180" x="390" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3E8A3A;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="Validación de salida&lt;br&gt;esquema JSON (Pydantic)&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#8a8a8a&quot;&gt;Labs 14 · 15&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="180" x="390" y="505" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3E8A3A;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="Registro y trazas&lt;br&gt;de agentes&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#8a8a8a&quot;&gt;Lab 16&lt;/font&gt;" vertex="1">
+          <mxGeometry height="50" width="180" x="390" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#F6FBF6;strokeColor=#3E8A3A;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="Usuario aprueba / ajusta&lt;br&gt;la ruta (humano en el ciclo)" vertex="1">
+          <mxGeometry height="55" width="180" x="390" y="645" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#E9DDF2;strokeColor=#7B4FA0;strokeWidth=1.5;verticalAlign=top;align=center;spacingTop=6;fontSize=14;fontColor=#7B4FA0;fontFamily=Helvetica;" value="&lt;b&gt;3 · Orquestador multiagente&lt;/b&gt;" vertex="1">
+          <mxGeometry height="670" width="260" x="630" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#F5EFFA;strokeColor=#7B4FA0;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="&lt;b&gt;Coordinador&lt;br&gt;agent loop + tool calling&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#8a8a8a&quot;&gt;Labs 8 · 16&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="220" x="650" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7B4FA0;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="① Agente Analista de Posiciones&lt;br&gt;cualquier puesto · ofertas dudosas" vertex="1">
+          <mxGeometry height="50" width="220" x="650" y="215" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7B4FA0;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="② Agente de Habilidades&lt;br&gt;explica cada habilidad según tu nivel" vertex="1">
+          <mxGeometry height="55" width="220" x="650" y="285" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7B4FA0;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="③ Agente Planificador de Ruta&lt;br&gt;orden, tiempos y recursos" vertex="1">
+          <mxGeometry height="50" width="220" x="650" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7B4FA0;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="④ Agente Entrevistador&lt;br&gt;preguntas por posición y nivel" vertex="1">
+          <mxGeometry height="55" width="220" x="650" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7B4FA0;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="⑤ Agente Evaluador&lt;br&gt;feedback con rúbrica · también inglés" vertex="1">
+          <mxGeometry height="55" width="220" x="650" y="505" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" edge="1" parent="1" source="c29" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7B4FA0;strokeWidth=1.5;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#444444;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="c30" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c35" edge="1" parent="1" source="c30" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7B4FA0;strokeWidth=1.5;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#444444;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="c31" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" edge="1" parent="1" source="c32" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7B4FA0;strokeWidth=1.5;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#444444;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="c33" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c37" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#C27A00;strokeWidth=1.5;verticalAlign=top;align=center;spacingTop=6;fontSize=14;fontColor=#C27A00;fontFamily=Helvetica;" value="&lt;b&gt;4 · IA y conocimiento&lt;/b&gt;" vertex="1">
+          <mxGeometry height="670" width="240" x="930" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c38" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFF5EA;strokeColor=#C27A00;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="&lt;b&gt;LLM generativo&lt;br&gt;Ollama · qwen2.5 (local)&lt;br&gt;o API LLM en la nube&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#8a8a8a&quot;&gt;Labs 5 · 8&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="75" width="200" x="950" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="c39" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C27A00;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="Embeddings&lt;br&gt;nomic-embed-text&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#8a8a8a&quot;&gt;Lab 6&lt;/font&gt;" vertex="1">
+          <mxGeometry height="50" width="200" x="950" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="c40" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C27A00;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="Motor RAG&lt;br&gt;recupera contexto relevante&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#8a8a8a&quot;&gt;Lab 6&lt;/font&gt;" vertex="1">
+          <mxGeometry height="55" width="200" x="950" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="c41" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFF5EA;strokeColor=#C27A00;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="&lt;b&gt;Servidor MCP (SDK Python)&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#8a8a8a&quot;&gt;Labs 7 · 16&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="45" width="200" x="950" y="375" as="geometry" />
+        </mxCell>
+        <mxCell id="c42" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C27A00;dashed=1;align=left;spacingLeft=10;fontSize=10;fontColor=#333333;fontFamily=Helvetica;" value="&lt;b&gt;Tools (solo lectura)&lt;/b&gt;&lt;br&gt;• catalogo_habilidades&lt;br&gt;• buscar_ofertas (Panamá)&lt;br&gt;• recursos_estudio&lt;br&gt;• banco_preguntas" vertex="1">
+          <mxGeometry height="85" width="200" x="950" y="425" as="geometry" />
+        </mxCell>
+        <mxCell id="c43" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C27A00;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="Voz (opcional)&lt;br&gt;Whisper STT · TTS" vertex="1">
+          <mxGeometry height="50" width="200" x="950" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="c44" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FFF4CC;strokeColor=#A88A1E;strokeWidth=1.5;verticalAlign=top;align=center;spacingTop=6;fontSize=14;fontColor=#A88A1E;fontFamily=Helvetica;" value="&lt;b&gt;5 · Datos&lt;/b&gt;" vertex="1">
+          <mxGeometry height="670" width="220" x="1210" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c45" parent="1" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A88A1E;strokeWidth=1.5;fontSize=11;shadow=1;fontFamily=Helvetica;" value="&lt;b&gt;PostgreSQL&lt;/b&gt;&lt;br&gt;usuarios · progreso · entrevistas&lt;br&gt;catálogo · &lt;b&gt;ofertas de Panamá&lt;/b&gt;" vertex="1">
+          <mxGeometry height="100" width="180" x="1230" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="c46" parent="1" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A88A1E;strokeWidth=1.5;fontSize=11;shadow=1;fontFamily=Helvetica;" value="&lt;b&gt;Vector DB&lt;/b&gt;&lt;br&gt;pgvector (Docker) / ChromaDB" vertex="1">
+          <mxGeometry height="80" width="180" x="1230" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="c47" parent="1" style="shape=document;boundedLbl=1;whiteSpace=wrap;html=1;size=0.15;fillColor=#FFFFFF;strokeColor=#A88A1E;strokeWidth=1.5;fontSize=11;shadow=1;fontFamily=Helvetica;" value="&lt;b&gt;Base de conocimiento&lt;/b&gt;&lt;br&gt;puestos · habilidades · temas · preguntas · recursos · glosario" vertex="1">
+          <mxGeometry height="85" width="180" x="1230" y="355" as="geometry" />
+        </mxCell>
+        <mxCell id="c48" parent="1" style="shape=note;size=14;whiteSpace=wrap;html=1;fillColor=#FFFBE6;strokeColor=#A88A1E;fontSize=10;fontColor=#555555;fontFamily=Helvetica;" value="Fuente de verdad: el LLM solo responde con lo que recupera de aquí (evita inventar habilidades)" vertex="1">
+          <mxGeometry height="70" width="180" x="1230" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="c49" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#5F5F5F;strokeWidth=1.5;verticalAlign=top;align=center;spacingTop=6;fontSize=14;fontColor=#5F5F5F;fontFamily=Helvetica;" value="&lt;b&gt;Servicios externos&lt;/b&gt;" vertex="1">
+          <mxGeometry height="670" width="200" x="1470" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c50" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5F5F5F;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="ESCO / O*NET&lt;br&gt;taxonomía de habilidades" vertex="1">
+          <mxGeometry height="55" width="170" x="1485" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="c51" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5F5F5F;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="&lt;b&gt;Ofertas de empleo&lt;/b&gt; &lt;font color=&quot;#B0413E&quot;&gt;&lt;b&gt;(nuevo)&lt;/b&gt;&lt;/font&gt;&lt;br&gt;Google Jobs vía SerpApi / JSearch&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#8a8a8a&quot;&gt;campo «via»: LinkedIn · Glassdoor · BeBee…&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="170" x="1485" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="c52" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5F5F5F;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="Recursos de estudio&lt;br&gt;docs · cursos · videos" vertex="1">
+          <mxGeometry height="55" width="170" x="1485" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="c53" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5F5F5F;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="Correo /&lt;br&gt;notificaciones" vertex="1">
+          <mxGeometry height="50" width="170" x="1485" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="c54" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B0413E;strokeWidth=1.5;verticalAlign=top;align=center;spacingTop=6;fontSize=14;fontColor=#B0413E;fontFamily=Helvetica;" value="&lt;b&gt;6 · Automatización · n8n&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#8a8a8a&quot;&gt;Lab 14&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="170" width="520" x="370" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="c55" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B0413E;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="&lt;b&gt;Ingesta semanal de ofertas de Panamá&lt;/b&gt;&lt;br&gt;SerpApi / JSearch → PostgreSQL&lt;br&gt;→ FastAPI extrae habilidades" vertex="1">
+          <mxGeometry height="80" width="160" x="385" y="845" as="geometry" />
+        </mxCell>
+        <mxCell id="c56" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B0413E;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="Recordatorios de estudio&lt;br&gt;y resumen de progreso&lt;br&gt;por correo" vertex="1">
+          <mxGeometry height="80" width="155" x="560" y="845" as="geometry" />
+        </mxCell>
+        <mxCell id="c57" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B0413E;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="Webhook fin de entrevista&lt;br&gt;→ reporte por correo" vertex="1">
+          <mxGeometry height="80" width="145" x="730" y="845" as="geometry" />
+        </mxCell>
+        <mxCell id="c58" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#E3E8EE;strokeColor=#34495E;strokeWidth=1.5;verticalAlign=top;align=center;spacingTop=6;fontSize=14;fontColor=#34495E;fontFamily=Helvetica;" value="&lt;b&gt;7 · Desarrollo y DevOps&lt;/b&gt;" vertex="1">
+          <mxGeometry height="170" width="740" x="930" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="c59" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#34495E;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="Spec-Driven Development&lt;br&gt;spec · plan · tasks&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#8a8a8a&quot;&gt;Lab 13&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="130" x="945" y="845" as="geometry" />
+        </mxCell>
+        <mxCell id="c60" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#34495E;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="Claude Code / Copilot&lt;br&gt;desarrollo asistido&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#8a8a8a&quot;&gt;Labs 9 · 10&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="130" x="1090" y="845" as="geometry" />
+        </mxCell>
+        <mxCell id="c61" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#34495E;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="GitHub&lt;br&gt;issues · PR · revisión&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#8a8a8a&quot;&gt;Lab 12&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="130" x="1235" y="845" as="geometry" />
+        </mxCell>
+        <mxCell id="c62" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#34495E;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="GitHub Actions&lt;br&gt;CI: pytest + build&lt;br&gt;(despliega la app)&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#8a8a8a&quot;&gt;Lab 16&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="130" x="1525" y="845" as="geometry" />
+        </mxCell>
+        <mxCell id="c63" edge="1" parent="1" source="c59" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#34495E;strokeWidth=1.5;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#444444;labelBackgroundColor=#FFFFFF;" target="c60" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c64" edge="1" parent="1" source="c60" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#34495E;strokeWidth=1.5;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#444444;labelBackgroundColor=#FFFFFF;" target="c61" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c65" edge="1" parent="1" source="c61" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#34495E;strokeWidth=1.5;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#444444;labelBackgroundColor=#FFFFFF;" target="v_dock" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c66" edge="1" parent="1" source="c12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3B6CB0;strokeWidth=1.5;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#444444;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.3;entryX=0;entryY=0.5;" target="c14" value="elige posiciones&lt;br&gt;/ practica">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c67" edge="1" parent="1" source="c14" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3B6CB0;strokeWidth=1.5;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#444444;labelBackgroundColor=#FFFFFF;" target="c21" value="HTTPS · JSON">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c68" edge="1" parent="1" source="c21" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3E8A3A;strokeWidth=1.5;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#444444;labelBackgroundColor=#FFFFFF;" target="c28" value="petición validada">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c69" edge="1" parent="1" source="c28" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7B4FA0;strokeWidth=1.5;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#444444;labelBackgroundColor=#FFFFFF;" target="c38" value="prompts + contexto">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c70" edge="1" parent="1" source="c28" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7B4FA0;strokeWidth=1.5;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#444444;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.8;entryX=0;entryY=0.5;" target="c41" value="tool calls">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c71" edge="1" parent="1" source="c40" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#C27A00;strokeWidth=1.5;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#444444;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="c46" value="búsqueda&lt;br&gt;semántica">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c72" edge="1" parent="1" source="c39" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#C27A00;strokeWidth=1.5;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#444444;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="c40" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c73" edge="1" parent="1" source="c41" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#C27A00;strokeWidth=1.5;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#444444;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="c47" value="consulta">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c74" edge="1" parent="1" source="c21" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3E8A3A;strokeWidth=1.5;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#444444;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;exitX=0.75;exitY=0;entryX=0.5;entryY=0;" target="c45" value="perfil y progreso">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="525" y="80" />
+              <mxPoint x="1320" y="80" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c75" edge="1" parent="1" source="c50" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#5F5F5F;strokeWidth=1.5;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#444444;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;exitX=0;exitY=0.5;entryX=1;entryY=0.3;" target="c47" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c76" edge="1" parent="1" source="c52" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#5F5F5F;strokeWidth=1.5;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#444444;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;exitX=0;exitY=0.5;entryX=1;entryY=0.6;" target="c47" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c77" edge="1" parent="1" source="c54" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B0413E;strokeWidth=1.5;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#444444;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;exitX=0.2;exitY=0;entryX=0.5;entryY=1;" target="c20" value="API · webhooks">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c78" edge="1" parent="1" source="c58" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#34495E;strokeWidth=1.5;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#444444;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;exitX=0.15;exitY=0;entryX=0.5;entryY=1;" target="c37" value="despliegue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c79" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BBBBBB;align=left;spacingLeft=10;fontSize=11;fontFamily=Helvetica;" value="&lt;b&gt;Leyenda&lt;/b&gt;&lt;br&gt;── flujo principal&lt;br&gt;- - - sincronización / integración&lt;br&gt;&lt;font color=&quot;#8a8a8a&quot;&gt;Lab N&lt;/font&gt; = tecnología vista en el laboratorio" vertex="1">
+          <mxGeometry height="90" width="320" x="20" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="f_rec" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3B6CB0;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="Recursos&lt;br&gt;certificaciones · libros · práctica" vertex="1">
+          <mxGeometry x="130" y="385" width="180" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="f_ofe" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FDECEC;strokeColor=#3B6CB0;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="Ofertas en Panamá &lt;font color=&quot;#B0413E&quot;&gt;&lt;b&gt;(nuevo)&lt;/b&gt;&lt;/font&gt;&lt;br&gt;LinkedIn · Glassdoor · BeBee · otros" vertex="1">
+          <mxGeometry x="130" y="445" width="180" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="f_pra" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3B6CB0;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="Práctica&lt;br&gt;pareo · tarjetas de repaso" vertex="1">
+          <mxGeometry x="130" y="505" width="180" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="f_exp" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3B6CB0;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;dashed=1;dashPattern=6 4;" value="«Explícamelo»&lt;br&gt;una pregunta, varios intentos&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#8a8a8a&quot;&gt;fase posterior&lt;/font&gt;" vertex="1">
+          <mxGeometry x="130" y="625" width="180" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="b_dom" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3E8A3A;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="&lt;b&gt;Servicio de dominio&lt;/b&gt; &lt;font color=&quot;#B0413E&quot;&gt;&lt;b&gt;(nuevo)&lt;/b&gt;&lt;/font&gt;&lt;br&gt;mapa · ruta · avance · horas&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#8a8a8a&quot;&gt;código, sin IA (exacto y gratis)&lt;/font&gt;" vertex="1">
+          <mxGeometry x="390" y="270" width="180" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="b_ofe" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FDECEC;strokeColor=#3E8A3A;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="&lt;b&gt;Servicio de ofertas&lt;/b&gt; &lt;font color=&quot;#B0413E&quot;&gt;&lt;b&gt;(nuevo)&lt;/b&gt;&lt;/font&gt;&lt;br&gt;extrae habilidades de cada&lt;br&gt;descripción (catálogo → agente)" vertex="1">
+          <mxGeometry x="390" y="350" width="180" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="a_nota" parent="1" style="shape=note;size=14;whiteSpace=wrap;html=1;fillColor=#FFFBE6;strokeColor=#A88A1E;fontSize=10;fontColor=#555555;fontFamily=Helvetica;" value="Base / compartidas / complementarias se calcula con código en el servicio de dominio, no con un agente. «Explícamelo» reutiliza ② y ⑤." vertex="1">
+          <mxGeometry x="650" y="590" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="d_resp" parent="1" style="shape=note;size=14;whiteSpace=wrap;html=1;fillColor=#FFFBE6;strokeColor=#A88A1E;fontSize=10;fontColor=#555555;fontFamily=Helvetica;" value="&lt;b&gt;Respaldo para la demo:&lt;/b&gt; las ofertas reales ya guardadas de semanas anteriores. Kaggle solo como demanda global, con su etiqueta (nunca mezclado con Panamá)." vertex="1">
+          <mxGeometry x="1230" y="550" width="180" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="e_kag" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5F5F5F;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;dashed=1;dashPattern=6 4;" value="Dataset Kaggle&lt;br&gt;ofertas globales (respaldo)" vertex="1">
+          <mxGeometry x="1485" y="305" width="170" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="v_dock" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#34495E;strokeWidth=1.5;fontSize=11;fontColor=#222222;shadow=1;fontFamily=Helvetica;" value="Docker Compose &lt;font color=&quot;#B0413E&quot;&gt;&lt;b&gt;(nuevo)&lt;/b&gt;&lt;/font&gt;&lt;br&gt;PostgreSQL + pgvector · n8n" vertex="1">
+          <mxGeometry x="1380" y="845" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="v_e1" edge="1" parent="1" source="v_dock" target="c62" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#34495E;strokeWidth=1.5;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#444444;labelBackgroundColor=#FFFFFF;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n_e1" edge="1" parent="1" source="c55" target="c51" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B0413E;strokeWidth=1.5;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#444444;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;exitX=0.2;exitY=0;entryX=1;entryY=0.5;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" value="HTTP semanal">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="465" y="950" />
+              <mxPoint x="1700" y="950" />
+              <mxPoint x="1700" y="330" />
+              <mxPoint x="1570" y="330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n_e2" edge="1" parent="1" source="b_ofe" target="c45" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3E8A3A;strokeWidth=1.5;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#444444;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;exitX=0.75;exitY=0;entryX=0.5;entryY=0;exitX=1;exitY=0.5;entryX=0;entryY=0.7;" value="ofertas + habilidades">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

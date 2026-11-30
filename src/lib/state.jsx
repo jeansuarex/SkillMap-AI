@@ -1,0 +1,141 @@
+import { createContext, useContext, useEffect, useState } from 'react'
+
+const oscuroQuery = () => window.matchMedia('(prefers-color-scheme: dark)')
+
+// Estado global guardado en localStorage (más adelante: PostgreSQL vía API).
+const Ctx = createContext(null)
+const CLAVE = 'skillmap-ai:v1'
+
+const INICIAL = {
+  seleccion: [],        // ids de posiciones
+  completadas: [],      // ids de habilidades marcadas como aprendidas (o que ya dominabas)
+  saberes: {},          // habilidad -> 'basico' (ya sabes lo básico: descuenta la mitad de sus horas)
+  horasSemana: 8,
+  nivel: 'principiante',
+  nombre: '',
+  foto: '', // foto de perfil reducida (data URL JPEG); '' = sin foto
+  idiomaEntrevista: 'es', // 'es' | 'en'
+  tema: 'auto', // 'auto' | 'claro' | 'oscuro'
+  temasHechos: {}, // 'habilidad|rama|tema' -> true
+  barraOculta: false, // barra lateral oculta (Ctrl+B)
+  // Perfil y objetivo (registro local; las cuentas reales llegan con el backend)
+  registrado: false,
+  correo: '',
+  objetivos: [], // ids de las posiciones meta (máximo 3); la primera es la principal
+  compararCon: null, // id de otra posición para ver junto a tus objetivos en el roadmap de Inicio
+  motivo: '', // primer-empleo | cambio | ascenso | explorar
+  plazoMeses: 6,
+  fechaInicio: null, // ISO
+  historial: [], // [{ accion: 'cambiar' | 'agregar' | 'quitar', de, a, motivo, fecha }]
+  pareo: {}, // habilidad (o 'mix') -> { mejor, jugadas }
+}
+
+export const MAX_POSICIONES = 3
+export const MAX_OBJETIVOS = 3
+
+function cargar() {
+  try {
+    const guardado = JSON.parse(localStorage.getItem(CLAVE) || '{}')
+    // Migración: antes se guardaba un solo `objetivo`; ahora es la lista `objetivos`.
+    if (!Array.isArray(guardado.objetivos)) guardado.objetivos = guardado.objetivo ? [guardado.objetivo] : []
+    delete guardado.objetivo
+    const e = { ...INICIAL, ...guardado }
+    return { ...e, seleccion: e.seleccion.slice(0, MAX_POSICIONES), objetivos: e.objetivos.slice(0, MAX_OBJETIVOS) }
+  } catch {
+    return INICIAL
+  }
+}
+
+const ahora = () => new Date().toISOString()
+
+export function AppStateProvider({ children }) {
+  const [estado, setEstado] = useState(cargar)
+
+  useEffect(() => {
+    localStorage.setItem(CLAVE, JSON.stringify(estado))
+  }, [estado])
+
+  // Tema: 'auto' sigue al sistema operativo.
+  const [sistemaOscuro, setSistemaOscuro] = useState(() => oscuroQuery().matches)
+  useEffect(() => {
+    const q = oscuroQuery()
+    const cambio = (e) => setSistemaOscuro(e.matches)
+    q.addEventListener('change', cambio)
+    return () => q.removeEventListener('change', cambio)
+  }, [])
+  const temaResuelto = estado.tema === 'auto' ? (sistemaOscuro ? 'oscuro' : 'claro') : estado.tema
+  useEffect(() => {
+    document.documentElement.dataset.theme = temaResuelto === 'oscuro' ? 'dark' : 'light'
+  }, [temaResuelto])
+
+  const api = {
+    ...estado,
+    temaResuelto,
+    objetivo: estado.objetivos[0] ?? null, // el principal
+    plan: estado.objetivos,
+    registrar: (datos) =>
+      setEstado((e) => ({ ...e, ...datos, objetivos: (datos.objetivos || []).slice(0, MAX_OBJETIVOS), registrado: true, fechaInicio: ahora() })),
+    // Agregar uno más al plan (si hay espacio). No reinicia la fecha: es ampliar, no cambiar.
+    // `cambios` trae lo que se ajustó al confirmar (horas por semana, plazo).
+    agregarObjetivo: (id, cambios = {}) =>
+      setEstado((e) => {
+        if (e.objetivos.includes(id) || e.objetivos.length >= MAX_OBJETIVOS) return e
+        return { ...e, ...cambios, objetivos: [...e.objetivos, id], historial: [...e.historial, { accion: 'agregar', a: id, fecha: ahora() }] }
+      }),
+    // Quitar uno (siempre queda al menos uno). El progreso no se borra.
+    quitarObjetivo: (id, motivo = '') =>
+      setEstado((e) => {
+        if (!e.objetivos.includes(id) || e.objetivos.length <= 1) return e
+        return { ...e, objetivos: e.objetivos.filter((x) => x !== id), historial: [...e.historial, { accion: 'quitar', de: id, motivo, fecha: ahora() }] }
+      }),
+    // Lo que ya sabes de una habilidad: 'no' | 'basico' | 'domino'.
+    setSaber: (h, v) =>
+      setEstado((e) => {
+        const saberes = { ...e.saberes }
+        delete saberes[h]
+        if (v === 'basico') saberes[h] = 'basico'
+        const sin = e.completadas.filter((x) => x !== h)
+        return { ...e, saberes, completadas: v === 'domino' ? [...sin, h] : sin }
+      }),
+    hacerPrincipal: (id) =>
+      setEstado((e) => (e.objetivos.includes(id) ? { ...e, objetivos: [id, ...e.objetivos.filter((x) => x !== id)] } : e)),
+    // Reemplazar un objetivo por otro, en la misma posición. Esto sí es un cambio de rumbo.
+    cambiarObjetivo: (viejo, nuevo, motivoCambio) =>
+      setEstado((e) => {
+        if (!e.objetivos.includes(viejo) || e.objetivos.includes(nuevo)) return e
+        return {
+          ...e,
+          objetivos: e.objetivos.map((x) => (x === viejo ? nuevo : x)),
+          fechaInicio: ahora(),
+          historial: [...e.historial, { accion: 'cambiar', de: viejo, a: nuevo, motivo: motivoCambio, fecha: ahora() }],
+        }
+      }),
+    togglePosicion: (id) =>
+      setEstado((e) => {
+        if (e.seleccion.includes(id)) return { ...e, seleccion: e.seleccion.filter((x) => x !== id) }
+        if (e.seleccion.length >= MAX_POSICIONES) return e // límite: máximo 3 posiciones
+        return { ...e, seleccion: [...e.seleccion, id] }
+      }),
+    toggleHabilidad: (id) =>
+      setEstado((e) => ({
+        ...e,
+        saberes: Object.fromEntries(Object.entries(e.saberes).filter(([k]) => k !== id)),
+        completadas: e.completadas.includes(id)
+          ? e.completadas.filter((x) => x !== id)
+          : [...e.completadas, id],
+      })),
+    toggleTema: (k) =>
+      setEstado((e) => {
+        const t = { ...e.temasHechos }
+        if (t[k]) delete t[k]
+        else t[k] = true
+        return { ...e, temasHechos: t }
+      }),
+    actualizar: (cambios) => setEstado((e) => ({ ...e, ...cambios })),
+    reiniciar: () => setEstado(INICIAL),
+  }
+
+  return <Ctx.Provider value={api}>{children}</Ctx.Provider>
+}
+
+export const useAppState = () => useContext(Ctx)
