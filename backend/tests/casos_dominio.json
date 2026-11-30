@@ -1,0 +1,771 @@
+{
+ "completadas": [
+  "python",
+  "sql",
+  "git"
+ ],
+ "saberes": {
+  "estadistica": "basico",
+  "pandas": "basico",
+  "linux": "basico",
+  "docker": "basico"
+ },
+ "casos": [
+  {
+   "ids": [
+    "ds"
+   ],
+   "mapa": {
+    "posiciones": [
+     "ds"
+    ],
+    "base": [
+     "python",
+     "sql",
+     "estadistica",
+     "git",
+     "comunicacion",
+     "negocio",
+     "algebra",
+     "pandas",
+     "visualizacion",
+     "ml",
+     "dl"
+    ],
+    "compartidas": [],
+    "complementarias": {
+     "ds": []
+    },
+    "total": 11
+   },
+   "ruta": {
+    "fases": [
+     {
+      "titulo": "Habilidades del puesto",
+      "desc": "Todo lo que pide la posición, en orden de prerrequisitos.",
+      "habilidades": [
+       "python",
+       "sql",
+       "estadistica",
+       "git",
+       "comunicacion",
+       "negocio",
+       "algebra",
+       "pandas",
+       "visualizacion",
+       "ml",
+       "dl"
+      ],
+      "color": null
+     }
+    ],
+    "horas": 232
+   },
+   "avance": {
+    "horasTotal": 232,
+    "horasRest": 149,
+    "horasAhorradas": 83,
+    "pct": 36,
+    "hechas": 3,
+    "basicas": 2
+   }
+  },
+  {
+   "ids": [
+    "quant"
+   ],
+   "mapa": {
+    "posiciones": [
+     "quant"
+    ],
+    "base": [
+     "python",
+     "estadistica",
+     "git",
+     "linux",
+     "cpp",
+     "algoritmos",
+     "probabilidad",
+     "algebra",
+     "finanzas",
+     "series",
+     "pandas",
+     "backtesting"
+    ],
+    "compartidas": [],
+    "complementarias": {
+     "quant": []
+    },
+    "total": 12
+   },
+   "ruta": {
+    "fases": [
+     {
+      "titulo": "Habilidades del puesto",
+      "desc": "Todo lo que pide la posición, en orden de prerrequisitos.",
+      "habilidades": [
+       "python",
+       "estadistica",
+       "git",
+       "linux",
+       "algoritmos",
+       "cpp",
+       "probabilidad",
+       "algebra",
+       "finanzas",
+       "pandas",
+       "series",
+       "backtesting"
+      ],
+      "color": null
+     }
+    ],
+    "horas": 343
+   },
+   "avance": {
+    "horasTotal": 343,
+    "horasRest": 275,
+    "horasAhorradas": 68,
+    "pct": 20,
+    "hechas": 2,
+    "basicas": 3
+   }
+  },
+  {
+   "ids": [
+    "ds",
+    "de"
+   ],
+   "mapa": {
+    "posiciones": [
+     "ds",
+     "de"
+    ],
+    "base": [
+     "python",
+     "sql",
+     "git"
+    ],
+    "compartidas": [],
+    "complementarias": {
+     "ds": [
+      "estadistica",
+      "comunicacion",
+      "negocio",
+      "algebra",
+      "pandas",
+      "visualizacion",
+      "ml",
+      "dl"
+     ],
+     "de": [
+      "linux",
+      "modelado",
+      "etl",
+      "almacen",
+      "cloud",
+      "docker",
+      "airflow",
+      "spark"
+     ]
+    },
+    "total": 19
+   },
+   "ruta": {
+    "fases": [
+     {
+      "titulo": "Fase 1 · Base común",
+      "desc": "Lo que sirve para todas tus posiciones. Empieza por aquí.",
+      "habilidades": [
+       "python",
+       "sql",
+       "git"
+      ],
+      "color": null
+     },
+     {
+      "titulo": "Fase 2 · Especialización: Científico de datos",
+      "desc": "Lo que complementa tu perfil para científico de datos.",
+      "habilidades": [
+       "estadistica",
+       "comunicacion",
+       "negocio",
+       "algebra",
+       "pandas",
+       "visualizacion",
+       "ml",
+       "dl"
+      ],
+      "color": "#3d5a80"
+     },
+     {
+      "titulo": "Fase 3 · Especialización: Ingeniero de datos",
+      "desc": "Lo que complementa tu perfil para ingeniero de datos.",
+      "habilidades": [
+       "linux",
+       "modelado",
+       "etl",
+       "almacen",
+       "cloud",
+       "docker",
+       "airflow",
+       "spark"
+      ],
+      "color": "#2a8c82"
+     }
+    ],
+    "horas": 369
+   },
+   "avance": {
+    "horasTotal": 369,
+    "horasRest": 275,
+    "horasAhorradas": 94,
+    "pct": 25,
+    "hechas": 3,
+    "basicas": 4
+   }
+  },
+  {
+   "ids": [
+    "ds",
+    "da",
+    "mle"
+   ],
+   "mapa": {
+    "posiciones": [
+     "ds",
+     "da",
+     "mle"
+    ],
+    "base": [
+     "python",
+     "sql",
+     "pandas"
+    ],
+    "compartidas": [
+     {
+      "id": "estadistica",
+      "posiciones": [
+       "ds",
+       "da"
+      ]
+     },
+     {
+      "id": "git",
+      "posiciones": [
+       "ds",
+       "mle"
+      ]
+     },
+     {
+      "id": "comunicacion",
+      "posiciones": [
+       "ds",
+       "da"
+      ]
+     },
+     {
+      "id": "negocio",
+      "posiciones": [
+       "ds",
+       "da"
+      ]
+     },
+     {
+      "id": "visualizacion",
+      "posiciones": [
+       "ds",
+       "da"
+      ]
+     },
+     {
+      "id": "ml",
+      "posiciones": [
+       "ds",
+       "mle"
+      ]
+     },
+     {
+      "id": "dl",
+      "posiciones": [
+       "ds",
+       "mle"
+      ]
+     }
+    ],
+    "complementarias": {
+     "ds": [
+      "algebra"
+     ],
+     "da": [
+      "excel",
+      "powerbi",
+      "modelado"
+     ],
+     "mle": [
+      "apis",
+      "docker",
+      "cloud",
+      "testing",
+      "llm",
+      "mlops"
+     ]
+    },
+    "total": 20
+   },
+   "ruta": {
+    "fases": [
+     {
+      "titulo": "Fase 1 · Base común",
+      "desc": "Lo que sirve para todas tus posiciones. Empieza por aquí.",
+      "habilidades": [
+       "python",
+       "sql",
+       "pandas"
+      ],
+      "color": null
+     },
+     {
+      "titulo": "Fase 2 · Compartidas",
+      "desc": "Sirven para más de una de tus posiciones.",
+      "habilidades": [
+       "estadistica",
+       "git",
+       "comunicacion",
+       "negocio",
+       "visualizacion",
+       "ml",
+       "algebra",
+       "dl"
+      ],
+      "color": null
+     },
+     {
+      "titulo": "Fase 3 · Especialización: Analista de datos",
+      "desc": "Lo que complementa tu perfil para analista de datos.",
+      "habilidades": [
+       "excel",
+       "powerbi",
+       "modelado"
+      ],
+      "color": "#7d8f4e"
+     },
+     {
+      "titulo": "Fase 4 · Especialización: Ingeniero de Machine Learning",
+      "desc": "Lo que complementa tu perfil para ingeniero de machine learning.",
+      "habilidades": [
+       "apis",
+       "docker",
+       "cloud",
+       "testing",
+       "llm",
+       "mlops"
+      ],
+      "color": "#7a5c99"
+     }
+    ],
+    "horas": 384
+   },
+   "avance": {
+    "horasTotal": 384,
+    "horasRest": 295,
+    "horasAhorradas": 89,
+    "pct": 23,
+    "hechas": 3,
+    "basicas": 3
+   }
+  },
+  {
+   "ids": [
+    "be",
+    "fe",
+    "devops"
+   ],
+   "mapa": {
+    "posiciones": [
+     "be",
+     "fe",
+     "devops"
+    ],
+    "base": [
+     "git"
+    ],
+    "compartidas": [
+     {
+      "id": "python",
+      "posiciones": [
+       "be",
+       "devops"
+      ]
+     },
+     {
+      "id": "linux",
+      "posiciones": [
+       "be",
+       "devops"
+      ]
+     },
+     {
+      "id": "apis",
+      "posiciones": [
+       "be",
+       "fe"
+      ]
+     },
+     {
+      "id": "testing",
+      "posiciones": [
+       "be",
+       "fe"
+      ]
+     },
+     {
+      "id": "docker",
+      "posiciones": [
+       "be",
+       "devops"
+      ]
+     },
+     {
+      "id": "cicd",
+      "posiciones": [
+       "be",
+       "devops"
+      ]
+     }
+    ],
+    "complementarias": {
+     "be": [
+      "sql",
+      "modelado",
+      "backend"
+     ],
+     "fe": [
+      "htmlcss",
+      "javascript",
+      "comunicacion",
+      "typescript",
+      "react",
+      "accesibilidad"
+     ],
+     "devops": [
+      "redes",
+      "cloud",
+      "terraform",
+      "monitoreo",
+      "kubernetes"
+     ]
+    },
+    "total": 21
+   },
+   "ruta": {
+    "fases": [
+     {
+      "titulo": "Fase 1 · Base común",
+      "desc": "Lo que sirve para todas tus posiciones. Empieza por aquí.",
+      "habilidades": [
+       "git"
+      ],
+      "color": null
+     },
+     {
+      "titulo": "Fase 2 · Compartidas",
+      "desc": "Sirven para más de una de tus posiciones.",
+      "habilidades": [
+       "python",
+       "linux",
+       "apis",
+       "testing",
+       "docker",
+       "cicd"
+      ],
+      "color": null
+     },
+     {
+      "titulo": "Fase 3 · Especialización: Desarrollador backend",
+      "desc": "Lo que complementa tu perfil para desarrollador backend.",
+      "habilidades": [
+       "sql",
+       "modelado",
+       "backend"
+      ],
+      "color": "#b8823a"
+     },
+     {
+      "titulo": "Fase 4 · Especialización: Desarrollador frontend",
+      "desc": "Lo que complementa tu perfil para desarrollador frontend.",
+      "habilidades": [
+       "htmlcss",
+       "javascript",
+       "comunicacion",
+       "typescript",
+       "react",
+       "accesibilidad"
+      ],
+      "color": "#ad5672"
+     },
+     {
+      "titulo": "Fase 5 · Especialización: Ingeniero DevOps",
+      "desc": "Lo que complementa tu perfil para ingeniero devops.",
+      "habilidades": [
+       "redes",
+       "cloud",
+       "terraform",
+       "monitoreo",
+       "kubernetes"
+      ],
+      "color": "#5c6b73"
+     }
+    ],
+    "horas": 360
+   },
+   "avance": {
+    "horasTotal": 360,
+    "horasRest": 291,
+    "horasAhorradas": 69,
+    "pct": 19,
+    "hechas": 3,
+    "basicas": 2
+   }
+  },
+  {
+   "ids": [
+    "sec",
+    "cloud"
+   ],
+   "mapa": {
+    "posiciones": [
+     "sec",
+     "cloud"
+    ],
+    "base": [
+     "redes",
+     "linux",
+     "python",
+     "seguridad",
+     "cloud"
+    ],
+    "compartidas": [],
+    "complementarias": {
+     "sec": [
+      "comunicacion",
+      "windows",
+      "siem",
+      "pentesting"
+     ],
+     "cloud": [
+      "git",
+      "terraform",
+      "docker",
+      "cicd",
+      "monitoreo",
+      "kubernetes"
+     ]
+    },
+    "total": 15
+   },
+   "ruta": {
+    "fases": [
+     {
+      "titulo": "Fase 1 · Base común",
+      "desc": "Lo que sirve para todas tus posiciones. Empieza por aquí.",
+      "habilidades": [
+       "redes",
+       "linux",
+       "python",
+       "seguridad",
+       "cloud"
+      ],
+      "color": null
+     },
+     {
+      "titulo": "Fase 2 · Especialización: Analista de ciberseguridad",
+      "desc": "Lo que complementa tu perfil para analista de ciberseguridad.",
+      "habilidades": [
+       "comunicacion",
+       "windows",
+       "siem",
+       "pentesting"
+      ],
+      "color": "#a8453a"
+     },
+     {
+      "titulo": "Fase 3 · Especialización: Ingeniero Cloud",
+      "desc": "Lo que complementa tu perfil para ingeniero cloud.",
+      "habilidades": [
+       "git",
+       "terraform",
+       "docker",
+       "cicd",
+       "monitoreo",
+       "kubernetes"
+      ],
+      "color": "#3f7fa6"
+     }
+    ],
+    "horas": 260
+   },
+   "avance": {
+    "horasTotal": 260,
+    "horasRest": 211,
+    "horasAhorradas": 49,
+    "pct": 19,
+    "hechas": 2,
+    "basicas": 2
+   }
+  },
+  {
+   "ids": [
+    "quant",
+    "ds",
+    "be"
+   ],
+   "mapa": {
+    "posiciones": [
+     "quant",
+     "ds",
+     "be"
+    ],
+    "base": [
+     "python",
+     "git"
+    ],
+    "compartidas": [
+     {
+      "id": "estadistica",
+      "posiciones": [
+       "quant",
+       "ds"
+      ]
+     },
+     {
+      "id": "linux",
+      "posiciones": [
+       "quant",
+       "be"
+      ]
+     },
+     {
+      "id": "sql",
+      "posiciones": [
+       "ds",
+       "be"
+      ]
+     },
+     {
+      "id": "algebra",
+      "posiciones": [
+       "quant",
+       "ds"
+      ]
+     },
+     {
+      "id": "pandas",
+      "posiciones": [
+       "quant",
+       "ds"
+      ]
+     }
+    ],
+    "complementarias": {
+     "quant": [
+      "cpp",
+      "algoritmos",
+      "probabilidad",
+      "finanzas",
+      "series",
+      "backtesting"
+     ],
+     "ds": [
+      "comunicacion",
+      "negocio",
+      "visualizacion",
+      "ml",
+      "dl"
+     ],
+     "be": [
+      "modelado",
+      "apis",
+      "backend",
+      "testing",
+      "docker",
+      "cicd"
+     ]
+    },
+    "total": 24
+   },
+   "ruta": {
+    "fases": [
+     {
+      "titulo": "Fase 1 · Base común",
+      "desc": "Lo que sirve para todas tus posiciones. Empieza por aquí.",
+      "habilidades": [
+       "python",
+       "git"
+      ],
+      "color": null
+     },
+     {
+      "titulo": "Fase 2 · Compartidas",
+      "desc": "Sirven para más de una de tus posiciones.",
+      "habilidades": [
+       "estadistica",
+       "linux",
+       "sql",
+       "algebra",
+       "pandas"
+      ],
+      "color": null
+     },
+     {
+      "titulo": "Fase 3 · Especialización: Quant Developer",
+      "desc": "Lo que complementa tu perfil para quant developer.",
+      "habilidades": [
+       "algoritmos",
+       "cpp",
+       "probabilidad",
+       "finanzas",
+       "series",
+       "backtesting"
+      ],
+      "color": "#4f6b4a"
+     },
+     {
+      "titulo": "Fase 4 · Especialización: Científico de datos",
+      "desc": "Lo que complementa tu perfil para científico de datos.",
+      "habilidades": [
+       "comunicacion",
+       "negocio",
+       "visualizacion",
+       "ml",
+       "dl"
+      ],
+      "color": "#3d5a80"
+     },
+     {
+      "titulo": "Fase 5 · Especialización: Desarrollador backend",
+      "desc": "Lo que complementa tu perfil para desarrollador backend.",
+      "habilidades": [
+       "modelado",
+       "apis",
+       "backend",
+       "testing",
+       "docker",
+       "cicd"
+      ],
+      "color": "#b8823a"
+     }
+    ],
+    "horas": 551
+   },
+   "avance": {
+    "horasTotal": 551,
+    "horasRest": 457,
+    "horasAhorradas": 94,
+    "pct": 17,
+    "hechas": 3,
+    "basicas": 4
+   }
+  }
+ ]
+}

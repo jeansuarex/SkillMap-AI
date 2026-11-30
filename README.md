@@ -1,4 +1,4 @@
-# SkillMap AI – Frontend
+# SkillMap AI
 
 Plataforma web que, con agentes de IA, compara una o varias posiciones de interés, separa las habilidades **base** (las comparten todas) de las **complementarias**, arma una **ruta de estudio** e incluirá **entrevistas simuladas** con feedback.
 
@@ -10,6 +10,9 @@ npm run dev
 ```
 
 Abre http://localhost:5173
+
+El **backend** (FastAPI) está en `backend/`: ver `backend/README.md`. Todavía no está conectado al front.
+PostgreSQL y n8n se levantan con `docker compose up -d` (ver `n8n/README.md`). Estado y pendientes: `PENDIENTES.md`.
 
 ## Estructura
 

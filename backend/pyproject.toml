@@ -1,0 +1,38 @@
+[project]
+name = "skillmap-backend"
+version = "0.1.0"
+description = "API de SkillMap AI (FastAPI)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "alembic",
+    "argon2-cffi>=25.1.0",
+    "email-validator",
+    "fastapi",
+    "httpx",
+    "pg8000>=1.31.5",
+    "pydantic-settings",
+    "pyjwt",
+    "python-multipart>=0.0.32",
+    "sqlalchemy",
+    "uvicorn[standard]",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 140
+extend-exclude = ["migraciones/versions"]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI usa Depends()/Query() en los argumentos a propósito.
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Header"]

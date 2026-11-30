@@ -2,12 +2,23 @@
 
 ## Dónde estamos ahora
 
-**Fase actual: front-end, revisando las preguntas de entrevista.**
+**Fase actual: backend.** (2026-11-30)
 
-Estamos revisando las **75 preguntas de entrevista de Data Science** (Recursos → Entrevista → Científico de datos).
-Cuando el nivel, la cantidad y el formato estén bien, se hace lo mismo con las otras 9 posiciones.
+El backend con FastAPI ya está hecho y probado (`backend/`, 43 pruebas que pasan): catálogo, plan, cuentas con JWT,
+progreso del usuario y **ofertas de empleo de Panamá**. **El front todavía no está conectado**: sigue usando `src/data/` y `localStorage`.
+Tampoco hay IA todavía.
 
-Todavía **no hay backend ni IA conectada**: todo corre en el navegador con datos fijos (archivos en `src/data/`) y se guarda en `localStorage`.
+La revisión de contenido (preguntas de entrevista, precios) sigue pendiente y se puede hacer en paralelo.
+
+## 0. Necesito algo tuyo (lo dejé listo hasta donde pude)
+
+- [ ] **Elegir dónde corre PostgreSQL.** Recomendado: instalar **Docker Desktop** y correr `docker compose up -d` (levanta PostgreSQL con pgvector y n8n). Mientras tanto el backend usa **SQLite** y funciona igual. Otras opciones: PostgreSQL instalado en Windows (+ ChromaDB para el RAG) o Neon/Supabase en la nube
+- [ ] **Clave de Google Jobs**: registrarte gratis en **JSearch** (RapidAPI) o **SerpApi**, poner la clave en `backend/.env` (ver `backend/.env.example`) y probar `POST /api/ofertas/ingestar?puestos=ds`. Los clientes de los dos proveedores (`backend/app/servicios/proveedores.py`) están escritos según su documentación pero **no se han probado con una clave real**
+- [ ] **Abrir el diagrama nuevo** `docs/SkillMap_AI_Arquitectura_v2.drawio` (copia también en Descargas) en draw.io y acomodar lo que haga falta: lo generé con un script y no pude verlo. Las flechas nuevas (servicio de ofertas → Google Jobs y → PostgreSQL) cruzan varias columnas. El original quedó igual. Falta copiarlo a `Universidad\Topicos\Proyecto_SkillMap\` si ese es el oficial
+- [ ] **Subir a GitHub**: el repositorio local ya existe (rama `main`). Falta crear el repositorio en GitHub y hacer `git push`
+- [ ] **n8n**: con Docker listo, importar `n8n/ofertas-panama.json` y probarlo (instrucciones en `n8n/README.md`). No se ha probado en un n8n real
+- [ ] **Kaggle (respaldo global)**: elegir y descargar un dataset de ofertas. Se carga con `POST /api/ofertas/lote` y `origen: "kaggle"`; falta un script que lea el CSV
+- [ ] **Decidir cómo se gana "Dominada"** (sigue en la sección 2). El backend ya guarda `fuente` y `puntaje` para cualquiera de las opciones
 
 ---
 
@@ -93,15 +104,28 @@ Idea:
 - [ ] Revisar la vista en celular
 - [ ] Verificar en las páginas oficiales los precios y la vigencia de las certificaciones de Recursos
 
-## 4. Back-end (no se ha empezado)
+## 4. Back-end (hecho 2026-11-30 · falta conectar el front)
 
-- [ ] **API con FastAPI** (Python)
-  - [ ] Endpoints: posiciones, habilidades, temas, preguntas, recursos, progreso del usuario
-  - [ ] Pasar los datos de `src/data/` a la base de datos
-- [ ] **Base de datos PostgreSQL**: usuarios, posiciones elegidas, progreso, temas marcados, historial de entrevistas
-- [ ] **Cuentas e inicio de sesión** con JWT (hoy todo se guarda solo en este navegador)
-- [ ] Conectar el front-end a la API (en vez de `localStorage`)
-- [ ] Pruebas automáticas del backend
+Detalles y cómo correrlo: `backend/README.md`.
+
+- [x] **API con FastAPI** (30 rutas, documentación en http://localhost:8000/docs)
+  - [x] Catálogo: posiciones, habilidades (con temas y tarjetas), preguntas con filtros, recursos, glosario, próximamente
+  - [x] Datos de `src/data/` → `node scripts/exportar-datos.mjs` → `uv run python -m app.cargar_datos` (se puede repetir sin duplicar)
+- [x] **Servicio de dominio** (`servicios/dominio.py`): mapa, ruta, avance y semanas, traducción de `src/lib/skills.js`. Una prueba compara 7 combinaciones con el resultado real del front (`node scripts/casos-dominio.mjs`) y dan exactamente igual
+- [x] **Base de datos**: SQLAlchemy 2 + Alembic. SQLite para desarrollar, PostgreSQL (pg8000) para producción. Tablas: catálogo, usuarios, objetivos, progreso (`estado`, `fuente`, `puntaje`), temas marcados, historial de objetivos, récords de pareo, ofertas y sus habilidades
+- [x] **Cuentas** con JWT y contraseñas argon2. El registro recibe lo mismo que el Onboarding (objetivos, motivo, plazo, horas y "¿qué ya sabes?")
+- [x] Reglas de objetivos iguales a `state.jsx`: máximo 3, siempre queda uno, cambiar reinicia la fecha y se guarda con su motivo
+- [x] **Ofertas de Panamá**: ingesta desde Google Jobs (JSearch o SerpApi), sin repetir, fuente normalizada (LinkedIn, Glassdoor, BeBee, Computrabajo, Konzerta, Indeed, otros), habilidades detectadas por alias y **demanda por puesto** ("el 67 % pide Python"). Kaggle va aparte con `origen=kaggle`
+- [x] **Pruebas**: 43 con pytest + ruff sin errores
+- [ ] **Conectar el front-end a la API** (lo siguiente):
+  - [ ] `src/lib/api.js` con `fetch` y el token; `state.jsx` lee y guarda en la API en vez de `localStorage`
+  - [ ] Onboarding → `POST /auth/registro`; pantalla de inicio de sesión (hoy no existe)
+  - [ ] Pedir preguntas, temas y glosario a la API cuando se necesiten → el JS del front baja de 2,3 MB
+  - [ ] Pasar lo que ya está en `localStorage` a la cuenta nueva la primera vez
+- [ ] **Página "Ofertas en Panamá"** en el front: pestañas LinkedIn · Glassdoor · BeBee · Otros y la demanda de habilidades del puesto
+- [ ] Revisar los alias de `servicios/extraccion.py` con ofertas reales (falsos positivos y habilidades que no detecta). Después: `POST /ofertas/reextraer`
+- [ ] Agente Analista para las ofertas que los alias no entienden (cuando llegue la IA)
+- [ ] Registro y trazas (Lab 16), límite de peticiones en login
 
 ## 5. IA y agentes (no se ha empezado)
 
@@ -130,18 +154,24 @@ Como una entrevista, pero de **una sola pregunta** que se mejora en varios inten
 - [ ] Conexiones: aprobar la rúbrica cuenta para "Dominada" · en English evalúa también el inglés · lo que más cuesta va a repaso
 - [ ] Agentes: Habilidades (pregunta) + Evaluador (rúbrica). Sin arquitectura nueva
 - [ ] Opcional antes de la IA: maqueta en `prototypes/explicame.html` con feedback simulado
-- Ya está en el diagrama de arquitectura (caja punteada = fase posterior)
+- Ya está en el diagrama de arquitectura v2 (caja punteada = fase posterior). En la copia de Descargas del 30-11 no estaba; se agregó
 
-## 6. Automatización (no se ha empezado)
+## 6. Automatización (n8n · Lab 14)
 
-- [ ] **n8n** (Lab 14): ingesta semanal de ofertas, recordatorios de estudio, reporte por correo al terminar una entrevista
+- [x] Flujo `n8n/ofertas-panama.json`: cada lunes 6 a. m. llama a `POST /api/ofertas/ingestar` y arma un resumen (sin probar en n8n real)
+- [x] `docker-compose.yml` con n8n (y PostgreSQL)
+- [ ] Mandar el resumen semanal por correo (configurar SMTP o Gmail en n8n)
+- [ ] Recordatorios de estudio y resumen de progreso por correo
+- [ ] Reporte por correo al terminar una entrevista (webhook)
 
 ## 7. Proyecto y entrega
 
-- [ ] **Crear el repositorio Git** (todavía no existe) y subirlo a GitHub
-- [ ] **GitHub Actions** (Lab 16): CI con pruebas y build
+- [x] **Repositorio Git** local creado (2026-11-30, rama `main`)
+- [ ] Subirlo a GitHub (ver sección 0)
+- [ ] **GitHub Actions** (Lab 16): CI con `uv run pytest`, `ruff`, `npm run build` y `oxlint`
 - [ ] Mover el proyecto fuera de OneDrive, o excluir `node_modules` de la sincronización
-- [ ] Actualizar el diagrama de arquitectura (`Universidad\Topicos\Proyecto_SkillMap\SkillMap_AI_Arquitectura.drawio`) si cambia algo
+- [x] Diagrama de arquitectura v2 (`docs/SkillMap_AI_Arquitectura_v2.drawio`): módulos nuevos del front, servicio de dominio, ofertas de Panamá, «Explícamelo», Docker Compose. El Agente de Habilidades ya no calcula la intersección (lo hace el código)
+- [ ] Revisarlo en draw.io (ver sección 0)
 - [ ] Preparar la presentación y la demo
 
 ---

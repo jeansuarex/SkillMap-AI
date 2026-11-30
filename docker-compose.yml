@@ -1,0 +1,41 @@
+# PostgreSQL (con pgvector, para el RAG) y n8n (automatización).
+# Requiere Docker Desktop. Levantar:  docker compose up -d
+# El backend corre fuera de Docker (uv run uvicorn ...) y n8n lo llama en host.docker.internal:8000.
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: skillmap
+      POSTGRES_PASSWORD: skillmap
+      POSTGRES_DB: skillmap
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U skillmap"]
+      interval: 5s
+      retries: 10
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      GENERIC_TIMEZONE: America/Panama
+      TZ: America/Panama
+      # La misma clave que CLAVE_INGESTA en backend/.env (n8n la manda en la cabecera X-API-Key).
+      SKILLMAP_API: http://host.docker.internal:8000/api
+      SKILLMAP_CLAVE_INGESTA: ${CLAVE_INGESTA:-cambia-esta-clave}
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - n8ndata:/home/node/.n8n
+      - ./n8n:/flujos:ro
+
+volumes:
+  pgdata:
+  n8ndata:

@@ -1,0 +1,97 @@
+{
+  "name": "SkillMap · Ofertas de Panamá (semanal)",
+  "nodes": [
+    {
+      "id": "74b32335-7edc-48bd-beb7-f351fafc1e3c",
+      "name": "Cada lunes 6 a. m.",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "586e311d-378d-43e0-b7d3-42e8899ccb3d",
+      "name": "Ingestar ofertas (FastAPI)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SKILLMAP_API }}/ofertas/ingestar",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $env.SKILLMAP_CLAVE_INGESTA }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 300000
+        }
+      }
+    },
+    {
+      "id": "6a3d7c49-2d0e-4b35-896d-a26b244be3e0",
+      "name": "Resumen de la semana",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// La API devuelve una fila por puesto: { puestoId, nuevas, repetidas }\nconst filas = $input.all().map((i) => i.json);\nconst nuevas = filas.reduce((s, f) => s + f.nuevas, 0);\nconst detalle = filas.filter((f) => f.nuevas > 0).map((f) => `${f.puestoId}: ${f.nuevas}`).join(' · ');\nreturn [{ json: { nuevas, detalle, texto: `Esta semana: ${nuevas} ofertas nuevas en Panamá${detalle ? ' (' + detalle + ')' : ''}` } }];"
+      }
+    }
+  ],
+  "connections": {
+    "Cada lunes 6 a. m.": {
+      "main": [
+        [
+          {
+            "node": "Ingestar ofertas (FastAPI)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ingestar ofertas (FastAPI)": {
+      "main": [
+        [
+          {
+            "node": "Resumen de la semana",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Panama"
+  },
+  "pinData": {}
+}
