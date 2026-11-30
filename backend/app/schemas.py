@@ -248,6 +248,7 @@ class ResultadoIngesta(Modelo):
     puesto_id: str | None = None
     nuevas: int
     repetidas: int
+    descartadas: int = 0
 
 
 class OfertaOut(Modelo):
@@ -259,7 +260,7 @@ class OfertaOut(Modelo):
     fuente: str
     via: str
     publicada: str
-    puesto_id: str | None
+    puestos: list[str]
     origen: str
     obtenida: datetime
     habilidades: list[str]

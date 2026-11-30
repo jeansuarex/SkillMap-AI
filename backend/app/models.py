@@ -198,14 +198,25 @@ class Oferta(Base):
     via: Mapped[str] = mapped_column(String(200), default='')  # texto original, p. ej. "a través de LinkedIn Panamá"
     publicada: Mapped[str] = mapped_column(String(60), default='')  # como la da el proveedor ("hace 4 días", ISO…)
     descripcion: Mapped[str] = mapped_column(Text, default='')
-    puesto_id: Mapped[str | None] = mapped_column(ForeignKey('posiciones.id'), nullable=True, index=True)
     origen: Mapped[str] = mapped_column(String(20), default='google_jobs')  # google_jobs | kaggle | manual
     obtenida: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=ahora, index=True)
     habilidades: Mapped[list['OfertaHabilidad']] = relationship(cascade='all, delete-orphan', lazy='selectin')
+    # Una misma oferta puede salir al buscar varios puestos (p. ej. científico y analista de datos).
+    puestos: Mapped[list['OfertaPuesto']] = relationship(cascade='all, delete-orphan', lazy='selectin')
 
     @property
     def habilidad_ids(self) -> list[str]:
         return sorted(h.habilidad_id for h in self.habilidades)
+
+    @property
+    def puesto_ids(self) -> list[str]:
+        return sorted(p.posicion_id for p in self.puestos)
+
+
+class OfertaPuesto(Base):
+    __tablename__ = 'oferta_puesto'
+    oferta_id: Mapped[int] = mapped_column(ForeignKey('ofertas.id', ondelete='CASCADE'), primary_key=True)
+    posicion_id: Mapped[str] = mapped_column(ForeignKey('posiciones.id', ondelete='CASCADE'), primary_key=True, index=True)
 
 
 class OfertaHabilidad(Base):

@@ -29,7 +29,7 @@ class ErrorProveedor(RuntimeError):
 
 def _get(url: str, **kw) -> dict:
     try:
-        r = httpx.get(url, timeout=30, **kw)
+        r = httpx.get(url, timeout=90, **kw)
     except httpx.HTTPError as e:
         raise ErrorProveedor(f'No se pudo conectar con el proveedor: {e}') from e
     if r.status_code != 200:

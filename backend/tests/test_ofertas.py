@@ -57,7 +57,7 @@ OFERTAS = [
 def test_lote_demanda_y_fuentes(client):
     assert client.post('/api/ofertas/lote', json={'puestoId': 'ds', 'ofertas': OFERTAS}).status_code == 401  # sin clave
     r = client.post('/api/ofertas/lote', json={'puestoId': 'ds', 'ofertas': OFERTAS}, headers=CLAVE).json()
-    assert r == {'puestoId': 'ds', 'nuevas': 3, 'repetidas': 0}
+    assert r == {'puestoId': 'ds', 'nuevas': 3, 'repetidas': 0, 'descartadas': 0}
     # la segunda vez no se repiten
     r = client.post('/api/ofertas/lote', json={'puestoId': 'ds', 'ofertas': OFERTAS}, headers=CLAVE).json()
     assert r['nuevas'] == 0 and r['repetidas'] == 3
@@ -79,7 +79,7 @@ def test_lote_demanda_y_fuentes(client):
     excel = next(x for x in d['habilidades'] if x['habilidad'] == 'excel')
     assert excel['enElPlan'] is False  # la piden, pero no está en la ruta de DS
 
-    assert client.post('/api/ofertas/reextraer', headers=CLAVE).json()['ofertas'] >= 3
+    assert client.post('/api/ofertas/reextraer', headers=CLAVE).json()['revisadas'] >= 3
 
 
 def test_kaggle_no_se_mezcla(client):
@@ -100,7 +100,7 @@ def test_ingestar_con_proveedor_simulado(client, monkeypatch):
 
     monkeypatch.setattr(servicio, 'buscar_en_proveedor', falso)
     r = client.post('/api/ofertas/ingestar', params={'puestos': ['devops']}, headers=CLAVE).json()
-    assert r == [{'puestoId': 'devops', 'nuevas': 1, 'repetidas': 0}]
+    assert r == [{'puestoId': 'devops', 'nuevas': 1, 'repetidas': 0, 'descartadas': 0}]
     assert llamadas == ['Ingeniero DevOps Panamá']
     o = client.get('/api/ofertas', params={'puesto': 'devops'}).json()[0]
     assert o['fuente'] == 'glassdoor' and {'kubernetes', 'terraform', 'cicd'} <= set(o['habilidades'])
@@ -118,3 +118,36 @@ def test_ingesta_apagada_sin_clave(client, monkeypatch):
     from app.config import settings
     monkeypatch.setattr(settings, 'clave_ingesta', '')
     assert client.post('/api/ofertas/reextraer', headers=CLAVE).status_code == 503
+
+
+def test_oferta_compartida_entre_puestos(client):
+    """La misma oferta sale al buscar científico y analista de datos: se guarda una vez, con los dos puestos."""
+    comun = {'url': 'https://ejemplo.com/compartida', 'titulo': 'Analista / Científico de datos', 'via': 'LinkedIn',
+             'descripcion': 'Python y SQL'}
+    client.post('/api/ofertas/lote', json={'puestoId': 'ds', 'ofertas': [comun]}, headers=CLAVE)
+    r = client.post('/api/ofertas/lote', json={'puestoId': 'da', 'ofertas': [comun]}, headers=CLAVE).json()
+    assert r['nuevas'] == 0 and r['repetidas'] == 1
+    da = client.get('/api/ofertas', params={'puesto': 'da'}).json()
+    o = next(x for x in da if x['url'] == comun['url'])
+    assert o['puestos'] == ['da', 'ds']
+    assert client.get('/api/ofertas/demanda', params={'puesto': 'da'}).json()['totalOfertas'] >= 1
+
+
+def test_descarta_ofertas_que_no_son_del_puesto(client, monkeypatch):
+    """Google mete ruido: «Ingeniero/a Civil» al buscar «Ingeniero de datos»."""
+    def falso(consulta):
+        return [
+            {'url': 'https://ejemplo.com/civil', 'titulo': 'Ingeniero/a Civil', 'via': 'LinkedIn', 'descripcion': 'Excel'},
+            {'url': 'https://ejemplo.com/de-ok', 'titulo': 'Senior Data Engineer', 'via': 'BeBee', 'descripcion': 'Spark'},
+        ]
+    monkeypatch.setattr(servicio, 'buscar_en_proveedor', falso)
+    r = client.post('/api/ofertas/ingestar', params={'puestos': ['de']}, headers=CLAVE).json()[0]
+    assert (r['nuevas'], r['descartadas']) == (1, 1)
+
+
+@pytest.mark.parametrize('texto,no_debe', [
+    ('Ingeniería informática o carreras afines', 'etl'),
+    ('Monitoreo continuo de los gastos', 'monitoreo'),
+])
+def test_alias_corregidos_con_ofertas_reales(texto, no_debe):
+    assert no_debe not in extraer_habilidades(texto)

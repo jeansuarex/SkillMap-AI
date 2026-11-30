@@ -23,7 +23,7 @@ router = APIRouter(prefix='/ofertas', tags=['Ofertas de empleo'])
 def _out(o: models.Oferta) -> dict:
     return {
         'id': o.id, 'url': o.url, 'titulo': o.titulo, 'empresa': o.empresa, 'ubicacion': o.ubicacion,
-        'fuente': o.fuente, 'via': o.via, 'publicada': o.publicada, 'puesto_id': o.puesto_id,
+        'fuente': o.fuente, 'via': o.via, 'publicada': o.publicada, 'puestos': o.puesto_ids,
         'origen': o.origen, 'obtenida': o.obtenida, 'habilidades': o.habilidad_ids,
     }
 
@@ -39,7 +39,7 @@ def listar(
 ):
     q = select(models.Oferta).where(models.Oferta.origen == origen)
     if puesto:
-        q = q.where(models.Oferta.puesto_id == puesto)
+        q = q.where(models.Oferta.puestos.any(models.OfertaPuesto.posicion_id == puesto))
     if fuente:
         q = q.where(models.Oferta.fuente == fuente)
     if habilidad:
@@ -51,7 +51,7 @@ def listar(
 def por_fuente(puesto: str | None = None, origen: str = 'google_jobs', db: Session = Depends(get_db)):
     q = select(models.Oferta.fuente, func.count()).where(models.Oferta.origen == origen)
     if puesto:
-        q = q.where(models.Oferta.puesto_id == puesto)
+        q = q.where(models.Oferta.puestos.any(models.OfertaPuesto.posicion_id == puesto))
     filas = db.execute(q.group_by(models.Oferta.fuente).order_by(func.count().desc())).all()
     return [{'fuente': f, 'etiqueta': ETIQUETAS.get(f, f), 'ofertas': n} for f, n in filas]
 
@@ -97,5 +97,5 @@ def subir_lote(lote: schemas.LoteOfertasIn, db: Session = Depends(get_db)):
 
 @router.post('/reextraer', dependencies=[Depends(clave_ingesta)])
 def reextraer(db: Session = Depends(get_db)) -> dict:
-    """Vuelve a detectar las habilidades de todas las ofertas (después de mejorar los alias)."""
-    return {'ofertas': servicio.reextraer(db)}
+    """Revisa otra vez todas las ofertas (después de mejorar los alias o las reglas de títulos)."""
+    return servicio.reextraer(db)

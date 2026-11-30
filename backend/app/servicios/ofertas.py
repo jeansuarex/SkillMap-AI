@@ -11,20 +11,29 @@ from ..config import settings
 from . import proveedores
 from .extraccion import extraer_habilidades
 from .fuentes import normalizar_fuente
+from .relevancia import es_del_puesto
 
 
 def guardar_ofertas(db: Session, crudas: list[dict], puesto_id: str | None, origen: str, pais: str) -> dict:
-    """Inserta las ofertas nuevas (la URL es la llave) y les asigna habilidades. Devuelve cuántas entraron."""
+    """Inserta las ofertas nuevas (la URL es la llave) y les asigna habilidades.
+
+    Si la oferta ya existía (salió buscando otro puesto), no se duplica: solo se le agrega este puesto.
+    Las de Google Jobs cuyo título no es del puesto (ruido de la búsqueda) se descartan.
+    """
     validas = set(db.scalars(select(models.Habilidad.id)))
     urls = [c['url'] for c in crudas]
-    existentes = set(db.scalars(select(models.Oferta.url).where(models.Oferta.url.in_(urls)))) if urls else set()
-    nuevas = repetidas = 0
-    vistas: set[str] = set()
+    existentes = {o.url: o for o in db.scalars(select(models.Oferta).where(models.Oferta.url.in_(urls)))} if urls else {}
+    nuevas = repetidas = descartadas = 0
     for c in crudas:
-        if c['url'] in existentes or c['url'] in vistas:
+        if origen == 'google_jobs' and not es_del_puesto(c.get('titulo') or '', puesto_id):
+            descartadas += 1
+            continue
+        if c['url'] in existentes:
+            o = existentes[c['url']]
+            if puesto_id and puesto_id not in o.puesto_ids:
+                o.puestos.append(models.OfertaPuesto(posicion_id=puesto_id))
             repetidas += 1
             continue
-        vistas.add(c['url'])
         o = models.Oferta(
             url=c['url'][:1000],
             titulo=(c.get('titulo') or '')[:300],
@@ -35,27 +44,37 @@ def guardar_ofertas(db: Session, crudas: list[dict], puesto_id: str | None, orig
             fuente=normalizar_fuente(c.get('via')),
             publicada=(c.get('publicada') or '')[:60],
             descripcion=c.get('descripcion') or '',
-            puesto_id=puesto_id,
             origen=origen,
         )
+        if puesto_id:
+            o.puestos = [models.OfertaPuesto(posicion_id=puesto_id)]
         texto = f"{o.titulo}\n{o.descripcion}"
         o.habilidades = [models.OfertaHabilidad(habilidad_id=h) for h in sorted(extraer_habilidades(texto, validas))]
         db.add(o)
+        existentes[o.url] = o
         nuevas += 1
     db.commit()
-    return {'nuevas': nuevas, 'repetidas': repetidas}
+    return {'nuevas': nuevas, 'repetidas': repetidas, 'descartadas': descartadas}
 
 
-def reextraer(db: Session) -> int:
-    """Vuelve a detectar las habilidades de todas las ofertas (por ejemplo, después de mejorar los alias)."""
+def reextraer(db: Session) -> dict:
+    """Vuelve a revisar todas las ofertas después de mejorar los alias o las reglas de títulos:
+    detecta otra vez sus habilidades, les quita los puestos que no les corresponden y borra
+    las de Google Jobs que se quedan sin ningún puesto."""
     validas = set(db.scalars(select(models.Habilidad.id)))
-    n = 0
-    for o in db.scalars(select(models.Oferta)):
+    revisadas = borradas = 0
+    for o in db.scalars(select(models.Oferta)).all():
+        if o.origen == 'google_jobs':
+            o.puestos = [p for p in o.puestos if es_del_puesto(o.titulo, p.posicion_id)]
+            if not o.puestos:
+                db.delete(o)
+                borradas += 1
+                continue
         nuevas = extraer_habilidades(f"{o.titulo}\n{o.descripcion}", validas)
         o.habilidades = [models.OfertaHabilidad(habilidad_id=h) for h in sorted(nuevas)]
-        n += 1
+        revisadas += 1
     db.commit()
-    return n
+    return {'revisadas': revisadas, 'borradas': borradas}
 
 
 def consulta_de(posicion: models.Posicion) -> str:
@@ -74,7 +93,7 @@ def buscar_en_proveedor(consulta: str) -> list[proveedores.OfertaCruda]:
 
 def demanda(db: Session, puesto_id: str, origen: str = 'google_jobs') -> dict:
     """Qué % de las ofertas de un puesto pide cada habilidad."""
-    filtro = (models.Oferta.puesto_id == puesto_id, models.Oferta.origen == origen)
+    filtro = (models.Oferta.puestos.any(models.OfertaPuesto.posicion_id == puesto_id), models.Oferta.origen == origen)
     total = db.scalar(select(func.count()).select_from(models.Oferta).where(*filtro)) or 0
     filas = db.execute(
         select(models.OfertaHabilidad.habilidad_id, func.count())
