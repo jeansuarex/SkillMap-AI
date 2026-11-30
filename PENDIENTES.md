@@ -119,13 +119,13 @@ Detalles y cómo correrlo: `backend/README.md`.
 - [x] **Pruebas**: 43 con pytest + ruff sin errores
 - [ ] **Conectar el front-end a la API** (lo siguiente):
   - [ ] `src/lib/api.js` con `fetch` y el token; `state.jsx` lee y guarda en la API en vez de `localStorage`
-  - [ ] Onboarding → `POST /auth/registro`; pantalla de inicio de sesión (hoy no existe)
   - [ ] Pedir preguntas, temas y glosario a la API cuando se necesiten → el JS del front baja de 2,3 MB
   - [ ] Pasar lo que ya está en `localStorage` a la cuenta nueva la primera vez
 - [ ] **Página "Ofertas en Panamá"** en el front: pestañas LinkedIn · Glassdoor · BeBee · Otros y la demanda de habilidades del puesto
 - [ ] Revisar los alias de `servicios/extraccion.py` con ofertas reales (falsos positivos y habilidades que no detecta). Después: `POST /ofertas/reextraer`
 - [ ] Agente Analista para las ofertas que los alias no entienden (cuando llegue la IA)
 - [ ] Registro y trazas (Lab 16), límite de peticiones en login
+- [ ] **AL FINAL (decisión del 2026-11-30):** registro con cuenta e inicio de sesión en el front. El backend ya lo tiene; el front no lo usa hasta el final
 
 ## 5. IA y agentes (no se ha empezado)
 
