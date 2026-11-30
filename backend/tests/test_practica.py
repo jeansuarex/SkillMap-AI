@@ -87,6 +87,16 @@ def test_evaluador_corrige_salidas_raras_del_modelo(monkeypatch, pregunta):
     assert ev['mal'] == ([pregunta.errores[0]] if pregunta.errores else [])
 
 
+def test_corrige_al_modelo_cuando_no_ve_un_punto(monkeypatch, pregunta):
+    """Caso real con qwen2.5:3b: dijo que no se mencionaba algo que sí estaba."""
+    n = len(pregunta.puntos)
+    _modelo_falso(monkeypatch, {'cubiertos': [False] * n, 'claridad': 4, 'tiene_ejemplo': True,
+                                'comentario': 'No mencionas nada de lo importante.'})
+    ev = evaluador.evaluar(pregunta, pregunta.puntos[0])
+    assert pregunta.puntos[0] in ev['bien']
+    assert ev['comentario'] != 'No mencionas nada de lo importante.'  # se quita el comentario contradictorio
+
+
 def test_json_invalido_cae_a_aproximado(monkeypatch, pregunta):
     _modelo_falso(monkeypatch, {'claridad': 99})  # no cumple el esquema
     assert evaluador.evaluar(pregunta, 'algo')['metodo'] == 'aproximado'

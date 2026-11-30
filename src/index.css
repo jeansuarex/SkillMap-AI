@@ -827,3 +827,32 @@ li.open .qa-q { background: var(--soft); }
   .of-bar { grid-template-columns: 1fr 46px; }
   .of-bar .progress, .of-bar .of-tag { grid-column: 1 / -1; }
 }
+
+/* ---------- Entrevistas y Explícamelo ---------- */
+.ent-vacio { margin: auto; max-width: 460px; text-align: center; padding: 30px 0; }
+.ent-turno { display: flex; flex-direction: column; gap: 12px; }
+.ent-meta { text-transform: none; letter-spacing: 0; font-weight: 500; }
+.ent-texto { white-space: pre-wrap; }
+.ent-respuesta { display: flex; flex-direction: column; gap: 8px; }
+.ent-respuesta textarea { font: inherit; font-size: 14px; line-height: 1.5; border: 1.5px solid var(--line-strong); border-radius: 8px; padding: 10px 12px;
+  background: var(--card); color: var(--text); resize: vertical; }
+.ent-respuesta .btn { align-self: flex-end; }
+.ent-feedback { max-width: 100%; display: flex; flex-direction: column; gap: 8px; }
+.ent-feedback p { margin: 0; }
+.ent-puntos ul, .ent-resumen ul { margin: 4px 0 0; padding-left: 18px; }
+.ent-pista { background: var(--card); border: 1.5px dashed var(--ok-line); border-radius: 8px; padding: 8px 10px; }
+.ent-comp { font-weight: 600; }
+.ent-aprox { text-transform: none; letter-spacing: 0; color: var(--warn); }
+.ent-modelo { border-top: 1.5px solid var(--ok-line); padding-top: 8px; }
+.ent-modelo p { margin-top: 6px !important; color: var(--ink-2); }
+.ent-cargando { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13.5px; }
+.ent-spin { width: 14px; height: 14px; border: 2px solid var(--line-strong); border-top-color: var(--ink); border-radius: 50%; animation: ent-giro 0.8s linear infinite; }
+@keyframes ent-giro { to { transform: rotate(360deg); } }
+.ent-error { color: var(--danger); font-size: 13px; }
+.ent-fin { align-self: center; }
+.ent-resumen { background: var(--card); border: 2px solid var(--line-strong); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.ent-resumen h3, .ent-resumen p { margin: 0; }
+.ent-areas { list-style: none; padding: 0 !important; }
+.ent-areas li { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding: 3px 0; }
+.chat-lang { gap: 6px; }
+@media (max-width: 900px) { .interview { grid-template-columns: 1fr; } }

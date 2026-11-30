@@ -24,7 +24,7 @@ const SECCIONES = [
   {
     titulo: 'Práctica',
     items: [
-      { to: '/entrevistas', icon: 'mic', label: 'Entrevistas', enProceso: true },
+      { to: '/entrevistas', icon: 'mic', label: 'Entrevistas' },
       { to: '/pareo', icon: 'shuffle', label: 'Pareo' },
       { to: '/progreso', icon: 'chart', label: 'Progreso' },
     ],

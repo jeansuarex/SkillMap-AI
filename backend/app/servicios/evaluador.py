@@ -121,6 +121,15 @@ def _con_ia(p: models.PreguntaEntrevista, respuesta: str, idioma: str) -> dict:
             aprox = [cubre_aprox(x, respuesta) for x in p.puntos]
             datos['cubiertos'] = (datos['cubiertos'] + aprox[len(datos['cubiertos']):])[:n]
         datos['errores_cometidos'] = sorted({i for i in datos['errores_cometidos'] if 0 <= i < len(p.errores)})
+        # Los modelos pequeños a veces no ven un punto que sí está (probado con qwen2.5:3b): un punto cuenta
+        # como cubierto si lo detecta el modelo O la comprobación por palabras clave. Si hubo que corregir
+        # al modelo, su comentario puede contradecir la nota, así que se reemplaza por uno armado aquí.
+        aprox = [cubre_aprox(x, respuesta) for x in p.puntos]
+        union = [a or b for a, b in zip(datos['cubiertos'], aprox)]
+        ejemplo = datos['tiene_ejemplo'] or bool(_EJEMPLO.search(normalizar(respuesta)))
+        if union != datos['cubiertos'] or ejemplo != datos['tiene_ejemplo']:
+            datos['cubiertos'], datos['tiene_ejemplo'] = union, ejemplo
+            datos['comentario'] = ''
         return datos
     raise llm.LLMNoDisponible(f'El modelo devolvió un JSON que no cumple el esquema: {ultimo_error}')
 
