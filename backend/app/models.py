@@ -11,6 +11,7 @@ from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, Stri
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .db import Base
+from .vectores import Vector
 
 
 def ahora() -> datetime:
@@ -265,3 +266,42 @@ class Turno(Base):
     puntaje: Mapped[int] = mapped_column(Integer)
     duracion_ia: Mapped[float] = mapped_column(Float, default=0.0)  # segundos (trazas)
     fecha: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=ahora)
+
+
+# ---------------- Agentes: RAG y trazas ----------------
+
+class Fragmento(Base):
+    """Un pedazo del conocimiento de SkillMap para el RAG (habilidad, tarjeta, pregunta, recurso, término, oferta, puesto).
+
+    Se arma desde las otras tablas con `python -m app.indexar_rag`. `embedding` es None si Ollama no estaba
+    abierto al indexar: entonces la búsqueda usa palabras clave.
+    """
+    __tablename__ = 'fragmentos'
+    __table_args__ = (UniqueConstraint('tipo', 'ref', name='uq_fragmento'),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    tipo: Mapped[str] = mapped_column(String(20), index=True)  # habilidad | tarjeta | pregunta | recurso | termino | oferta | puesto
+    ref: Mapped[str] = mapped_column(String(80))  # id en su tabla (p. ej. 'sql', '123')
+    habilidad_id: Mapped[str] = mapped_column(String(40), default='', index=True)
+    posicion_id: Mapped[str] = mapped_column(String(40), default='', index=True)
+    titulo: Mapped[str] = mapped_column(String(300))
+    texto: Mapped[str] = mapped_column(Text)
+    huella: Mapped[str] = mapped_column(String(64))  # sha256 del texto: si no cambia, no se vuelve a embeber
+    embedding: Mapped[list | None] = mapped_column(Vector(), nullable=True)
+
+
+class TrazaAgente(Base):
+    """Un paso de una corrida del coordinador: qué agente, qué hizo (llamar al modelo, usar una herramienta MCP,
+    decidir), con qué entrada y salida (resumidas), cuánto tardó y si falló (Labs 8 y 16)."""
+    __tablename__ = 'trazas_agentes'
+    id: Mapped[int] = mapped_column(primary_key=True)
+    corrida: Mapped[str] = mapped_column(String(36), index=True)
+    orden: Mapped[int] = mapped_column(Integer)
+    agente: Mapped[str] = mapped_column(String(40))
+    tipo: Mapped[str] = mapped_column(String(20))  # inicio | decision | herramienta | llm | resultado | error
+    nombre: Mapped[str] = mapped_column(String(120), default='')
+    entrada: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    salida: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    proveedor: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    ok: Mapped[bool] = mapped_column(Boolean, default=True)
+    ms: Mapped[int] = mapped_column(Integer, default=0)
+    fecha: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=ahora, index=True)

@@ -35,6 +35,9 @@ class Settings(BaseSettings):
     ollama_modelo: str = 'qwen2.5:3b'
     ollama_url: str = 'http://127.0.0.1:11434'
     llm_timeout: float = 180.0
+    # RAG: embeddings locales con Ollama. Sin Ollama, la búsqueda cae a palabras clave (BM25).
+    rag_modelo: str = 'nomic-embed-text'
+    rag_dimension: int = 768
     # Webhook de n8n al terminar una entrevista (reporte por correo). Vacío = no se avisa.
     n8n_webhook_entrevista: str = ''
 

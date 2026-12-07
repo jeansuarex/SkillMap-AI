@@ -873,3 +873,28 @@ li.open .qa-q { background: var(--soft); }
 @media (max-width: 640px) { .puntos-lista li { grid-template-columns: 1fr auto; } .puntos-lista li .muted { display: none; } }
 .ent-repasar { display: flex; flex-direction: column; gap: 6px; }
 .ent-repasar li { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+/* ---------- Asistente IA ---------- */
+.asis-entrada { display: flex; flex-direction: column; gap: 12px; }
+.asis-entrada textarea { font: inherit; font-size: 14px; line-height: 1.5; border: 1.5px solid var(--line-strong); border-radius: 8px; padding: 10px 12px; background: var(--card); color: var(--text); resize: vertical; }
+.asis-respuesta { display: flex; flex-direction: column; gap: 10px; }
+.asis-lista { list-style: none; padding: 0; margin: 10px 0; display: flex; flex-direction: column; gap: 8px; }
+.asis-lista li { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.asis-pie { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
+.asis-plan { padding-left: 20px; display: flex; flex-direction: column; gap: 14px; margin: 12px 0; }
+.asis-plan-tit { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.asis-plan p { margin: 2px 0; }
+.asis-sub { margin: 16px 0 8px; font-size: 15px; }
+.asis-semanas { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; margin-bottom: 10px; }
+.asis-semana { display: flex; flex-direction: column; gap: 2px; border: 1.5px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.asis-traza summary { cursor: pointer; }
+.asis-traza ol { margin: 12px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+.asis-traza li { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+.asis-traza code { font-size: 12.5px; }
+.asis-ms { margin-left: auto; }
+.asis-tipo { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; padding: 1px 6px; border-radius: 4px; background: var(--soft); color: var(--ink-2); }
+.asis-herramienta { background: var(--accent-soft); color: var(--accent); }
+.asis-llm { background: var(--ok-soft); color: var(--ok); }
+.asis-fallo .asis-tipo, .asis-fallo .asis-ms { background: var(--warn-soft); color: var(--warn); }
+.asis-detalle { flex-basis: 100%; }
+.asis-detalle pre { font-size: 11.5px; background: var(--soft); border-radius: 6px; padding: 8px; overflow-x: auto; max-height: 260px; margin: 4px 0 0; }

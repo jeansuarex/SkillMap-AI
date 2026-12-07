@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .config import settings
-from .routers import auth, catalogo, ofertas, plan, practica, yo
+from .routers import agentes, auth, catalogo, ofertas, plan, practica, yo
 
 app = FastAPI(
     title='SkillMap AI · API',
@@ -21,7 +21,7 @@ app.add_middleware(
     allow_headers=['*'],
 )
 
-for r in (catalogo.router, plan.router, auth.router, yo.router, ofertas.router, practica.router):
+for r in (catalogo.router, plan.router, auth.router, yo.router, ofertas.router, practica.router, agentes.router):
     app.include_router(r, prefix='/api')
 
 

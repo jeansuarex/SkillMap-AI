@@ -10,6 +10,7 @@ const TITULOS = {
   '/ruta': ['Ruta de estudio', 'El orden recomendado para aprender'],
   '/recursos': ['Recursos', 'Certificaciones, libros y sitios para practicar'],
   '/ofertas': ['Ofertas en Panamá', 'Puestos reales publicados esta semana y qué habilidades piden'],
+  '/asistente': ['Asistente IA', 'Analiza cualquier puesto y arma tu plan semanal con agentes de IA'],
   '/entrevistas': ['Entrevistas simuladas', 'Practica con preguntas y recibe feedback'],
   '/progreso': ['Progreso', 'Lo que ya aprendiste y lo que falta'],
   '/pareo': ['Pareo', 'Une cada definición con su término'],

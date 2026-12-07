@@ -12,6 +12,7 @@ import Ajustes from './pages/Ajustes.jsx'
 import Recursos from './pages/Recursos.jsx'
 import Pareo from './pages/Pareo.jsx'
 import Ofertas from './pages/Ofertas.jsx'
+import Asistente from './pages/Asistente.jsx'
 import { useAppState } from './lib/state.jsx'
 import Onboarding from './pages/Onboarding.jsx'
 
@@ -52,6 +53,7 @@ export default function App() {
             <Route path="/ruta" element={<Ruta />} />
             <Route path="/recursos" element={<Recursos />} />
             <Route path="/ofertas" element={<Ofertas />} />
+            <Route path="/asistente" element={<Asistente />} />
             <Route path="/entrevistas" element={<Entrevistas />} />
             <Route path="/progreso" element={<Progreso />} />
             <Route path="/pareo" element={<Pareo />} />

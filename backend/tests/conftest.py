@@ -11,6 +11,7 @@ from app.cargar_datos import cargar, leer_archivo
 from app.config import settings
 from app.db import Base, get_db
 from app.main import app
+from app.servicios import herramientas, rag
 
 
 @pytest.fixture(scope='session')
@@ -26,6 +27,8 @@ def Sesion():
     S = sessionmaker(engine, autoflush=False, expire_on_commit=False)
     with S() as db:
         cargar(db, leer_archivo())
+        rag.indexar(db, con_embeddings=False)  # sin Ollama: el RAG de las pruebas busca por palabras (BM25)
+    herramientas.fabrica_sesion = S  # las herramientas MCP abren su propia sesión
     return S
 
 
@@ -33,6 +36,10 @@ def Sesion():
 def sin_ia(monkeypatch):
     """Ninguna prueba llama a un modelo real (Ollama o API): las que lo necesitan lo simulan."""
     monkeypatch.setattr(settings, 'llm_proveedor', 'ninguno')
+
+    def sin_embeddings(*a, **k):
+        raise rag.SinEmbeddings('Ollama desactivado en las pruebas')
+    monkeypatch.setattr(rag, 'embeber', sin_embeddings)
 
 
 @pytest.fixture

@@ -11,7 +11,7 @@ npm run dev
 
 Abre http://localhost:5173
 
-El **backend** (FastAPI) está en `backend/`: ver `backend/README.md`. El front solo lo usa para Ofertas, Entrevistas y «Explícamelo».
+El **backend** (FastAPI) está en `backend/`: ver `backend/README.md`. El front lo usa para Ofertas, Entrevistas, «Explícamelo» y el **Asistente IA** (agentes Coordinador, Analista y Planificador, con RAG y MCP).
 PostgreSQL y n8n se levantan con `docker compose up -d` (ver `n8n/README.md`). Pendientes: en Obsidian (`Documentos/Obsidian SkillMap-AI/Pendientes.md`).
 
 ## Estructura
@@ -20,7 +20,7 @@ PostgreSQL y n8n se levantan con `docker compose up -d` (ver `n8n/README.md`). P
 src/
 ├─ App.jsx              rutas + layout (barra lateral + barra superior)
 ├─ components/          Sidebar, Topbar, Icon, EnProceso, Roadmap (SVG), RecursosPanel
-├─ pages/               Inicio, Posiciones, Mapa, Ruta, Recursos, Entrevistas, Progreso, Ajustes
+├─ pages/               Inicio, Posiciones, Mapa, Ruta, Recursos, Ofertas, Asistente, Entrevistas, Pareo, Progreso, Ajustes
 ├─ data/catalogo.json   10 posiciones y 46 habilidades (revisadas por 5 agentes)
 ├─ data/temas.js        temas (sub-ramas) de cada habilidad para el modal
 ├─ data/recursos.js     certificaciones, libros y sitios de práctica por posición

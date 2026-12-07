@@ -10,6 +10,7 @@ dependencies = [
     "email-validator",
     "fastapi",
     "httpx",
+    "mcp<2",
     "pg8000>=1.31.5",
     "pydantic-settings",
     "pyjwt",
