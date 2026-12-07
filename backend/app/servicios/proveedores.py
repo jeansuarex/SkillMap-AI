@@ -4,7 +4,7 @@
 - SerpApi (motor google_jobs): https://serpapi.com/google-jobs-api
 
 Las dos tienen plan gratis con pocas búsquedas al mes: por eso se buscan una vez por semana y se guardan.
-⚠️ Todavía no se probaron con una clave real (ver PENDIENTES.md).
+SerpApi está probada con una clave real; JSearch todavía no.
 """
 from __future__ import annotations
 

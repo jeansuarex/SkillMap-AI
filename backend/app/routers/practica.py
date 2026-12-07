@@ -25,7 +25,7 @@ from ..config import settings
 from ..db import get_db
 from ..models import ahora
 from ..schemas import Modelo
-from ..servicios import entrevistador, evaluador, llm
+from ..servicios import entrevistador, evaluador, habilidades, llm
 
 router = APIRouter(tags=['Práctica con IA'])
 MAX_INTENTOS = 5
@@ -42,10 +42,17 @@ class NuevaEntrevista(Modelo):
 
 
 class NuevoExplicame(Modelo):
-    posicion_id: str
+    posicion_id: str | None = None
     pregunta_id: int | None = None  # si no viene, se elige una técnica al azar
+    habilidad_id: str | None = None  # «Practicar con Explícamelo» desde una habilidad
     area: str | None = None
     idioma: Literal['es', 'en'] = 'es'
+
+
+class ExplicarIn(Modelo):
+    nivel: Literal['principiante', 'intermedio', 'avanzado'] = 'principiante'
+    idioma: Literal['es', 'en'] = 'es'
+    duda: str = Field('', max_length=1000)
 
 
 class RespuestaIn(Modelo):
@@ -62,7 +69,8 @@ def _sesion(db: Session, sid: str, modo: str) -> models.SesionPractica:
 
 
 def _pregunta_out(p: models.PreguntaEntrevista, s: models.SesionPractica) -> dict:
-    return {'id': p.id, 'texto': s.textos.get(str(p.id), p.pregunta), 'area': p.area, 'tema': p.tema, 'nivel': p.nivel, 'tipo': p.tipo}
+    return {'id': p.id, 'texto': s.textos.get(str(p.id), p.pregunta), 'area': p.area, 'tema': p.tema, 'nivel': p.nivel, 'tipo': p.tipo,
+            'habilidad': p.habilidad_id or None}
 
 
 def _salida(db: Session, s: models.SesionPractica) -> dict:
@@ -101,7 +109,7 @@ def _resumen_entrevista(db: Session, s: models.SesionPractica) -> dict:
         'notas': notas,
         'porArea': sorted(({'area': a, 'puntaje': round(sum(v) / len(v))} for a, v in por_area.items()), key=lambda x: x['puntaje']),
         # Lo que más costó va a repaso: preguntas bajo 60 puntos, con los puntos clave que faltaron.
-        'repasar': [{'pregunta': s.textos.get(str(t.pregunta_id), pregs[t.pregunta_id].pregunta), 'area': pregs[t.pregunta_id].area,
+        'repasar': [{'preguntaId': t.pregunta_id, 'pregunta': s.textos.get(str(t.pregunta_id), pregs[t.pregunta_id].pregunta), 'area': pregs[t.pregunta_id].area,
                      'puntaje': t.puntaje, 'falto': t.evaluacion['falto']} for t in s.turnos if t.puntaje < 60],
         'aproximado': any(t.evaluacion['metodo'] != 'ia' for t in s.turnos),
         'ingles': {k: round(sum(x[k] for x in ingles) / len(ingles), 1) for k in ('gramatica', 'vocabulario_tecnico', 'fluidez')}
@@ -186,7 +194,11 @@ def crear_explicame(datos: NuevoExplicame, db: Session = Depends(get_db)) -> dic
         p = db.get(models.PreguntaEntrevista, datos.pregunta_id)
         if p is None:
             raise HTTPException(404, 'No existe esa pregunta')
+    elif datos.habilidad_id:
+        p = _pregunta_de_habilidad(db, datos.habilidad_id, datos.posicion_id)
     else:
+        if not datos.posicion_id:
+            raise HTTPException(422, 'Falta la posición, la pregunta o la habilidad')
         q = select(models.PreguntaEntrevista).where(
             models.PreguntaEntrevista.posicion_id == datos.posicion_id, models.PreguntaEntrevista.tipo == 'tecnica',
             models.PreguntaEntrevista.nivel.in_(['basica', 'intermedia']))
@@ -204,6 +216,19 @@ def crear_explicame(datos: NuevoExplicame, db: Session = Depends(get_db)) -> dic
     db.add(s)
     db.commit()
     return _salida(db, s)
+
+
+def _pregunta_de_habilidad(db: Session, hid: str, posicion_id: str | None) -> models.PreguntaEntrevista:
+    """Una pregunta técnica o de código de esa habilidad, de básica o intermedia si hay (y de la posición dada si hay)."""
+    todas = list(db.scalars(select(models.PreguntaEntrevista).where(
+        models.PreguntaEntrevista.habilidad_id == hid, models.PreguntaEntrevista.tipo != 'conductual')))
+    if not todas:
+        raise HTTPException(404, 'Todavía no hay preguntas de esta habilidad')
+    for filtro in (lambda p: p.posicion_id == posicion_id and p.nivel != 'avanzada', lambda p: p.nivel != 'avanzada', lambda p: True):
+        opciones = [p for p in todas if filtro(p)]
+        if opciones:
+            return random.choice(opciones)
+    return random.choice(todas)
 
 
 @router.get('/explicame/{sid}')
@@ -244,3 +269,23 @@ def cerrar_explicame(sid: str, db: Session = Depends(get_db)) -> dict:
         }
         db.commit()
     return _salida(db, s)
+
+
+# ---------- Agente de Habilidades ----------
+
+@router.get('/habilidades/{hid}/practica')
+def practica_de_habilidad(hid: str, db: Session = Depends(get_db)) -> dict:
+    """Cuántas preguntas técnicas o de código hay de esta habilidad (para mostrar o no el botón de practicar)."""
+    n = len(db.scalars(select(models.PreguntaEntrevista.id).where(
+        models.PreguntaEntrevista.habilidad_id == hid, models.PreguntaEntrevista.tipo != 'conductual')).all())
+    return {'habilidad': hid, 'preguntas': n}
+
+
+@router.post('/habilidades/{hid}/explicar')
+def explicar_habilidad(hid: str, datos: ExplicarIn, db: Session = Depends(get_db)) -> dict:
+    """El Agente de Habilidades explica la habilidad según tu nivel (y responde una duda si la escribes)."""
+    h = db.get(models.Habilidad, hid)
+    if h is None:
+        raise HTTPException(404, f'No existe la habilidad «{hid}»')
+    tarjetas = list(db.scalars(select(models.Tarjeta).where(models.Tarjeta.habilidad_id == hid).order_by(models.Tarjeta.orden)))
+    return habilidades.explicar(h, tarjetas, datos.nivel, datos.idioma, datos.duda)

@@ -74,6 +74,8 @@ class PreguntaEntrevista(Base):
     tema: Mapped[str] = mapped_column(String(120), default='')
     nivel: Mapped[str] = mapped_column(String(20), default='basica')  # basica | intermedia | avanzada
     tipo: Mapped[str] = mapped_column(String(20), default='tecnica')  # tecnica | conductual
+    # La habilidad que más evalúa (la asignó la IA: app/asignar_habilidades.py). '' si no se sabe.
+    habilidad_id: Mapped[str] = mapped_column(String(40), default='', index=True)
     respuesta: Mapped[str] = mapped_column(Text, default='')
     puntos: Mapped[list] = mapped_column(JSON, default=list)
     ejemplo: Mapped[str] = mapped_column(Text, default='')

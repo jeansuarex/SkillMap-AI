@@ -11,16 +11,18 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from sqlalchemy import delete
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from . import models
 
 ARCHIVO = Path(__file__).parent / 'seed' / 'datos.json'
+HABILIDAD_DE_PREGUNTA = Path(__file__).parent / 'seed' / 'pregunta_habilidad.json'
 
 
 def cargar(db: Session, datos: dict) -> dict:
     cat, temas = datos['catalogo'], datos['temas']
+    hab_de = datos.get('pregunta_habilidad', {})  # posición -> {texto de la pregunta: habilidad}
 
     for hid, h in cat['habilidades'].items():
         t = temas.get(hid, {})
@@ -35,20 +37,29 @@ def cargar(db: Session, datos: dict) -> dict:
         db.add(pos)
     db.flush()
 
-    for tabla in (models.Tarjeta, models.PreguntaEntrevista, models.Recurso, models.Termino, models.PuestoProximo):
+    for tabla in (models.Tarjeta, models.Recurso, models.Termino, models.PuestoProximo):
         db.execute(delete(tabla))
 
     for hid, lista in datos['tarjetas'].items():
         db.add_all(models.Tarjeta(habilidad_id=hid, orden=i, pregunta=t['p'], respuesta=t['r'], rama=t.get('rama', ''))
                    for i, t in enumerate(lista))
 
+    # Las preguntas se actualizan en su lugar (posición + orden) en vez de borrarse: las sesiones de
+    # práctica guardadas apuntan a ellas. Las que sobran se borran solo si nadie las usa.
+    existentes = {(q.posicion_id, q.orden): q for q in db.scalars(select(models.PreguntaEntrevista))}
     for pid, lista in datos['entrevista'].items():
-        db.add_all(models.PreguntaEntrevista(
-            posicion_id=pid, orden=i, pregunta=q['p'], area=q.get('area', ''), tema=q.get('tema', ''),
-            nivel=q.get('nivel', 'basica'), tipo=q.get('tipo', 'tecnica'), respuesta=q.get('respuesta', ''),
-            puntos=q.get('puntos', []), ejemplo=q.get('ejemplo', ''), errores=q.get('errores', []),
-            seguimiento=q.get('seguimiento', []),
-        ) for i, q in enumerate(lista))
+        for i, q in enumerate(lista):
+            fila = existentes.pop((pid, i), None) or models.PreguntaEntrevista(posicion_id=pid, orden=i)
+            fila.pregunta, fila.area, fila.tema = q['p'], q.get('area', ''), q.get('tema', '')
+            fila.nivel, fila.tipo, fila.respuesta = q.get('nivel', 'basica'), q.get('tipo', 'tecnica'), q.get('respuesta', '')
+            fila.habilidad_id = hab_de.get(pid, {}).get(q['p'], '')
+            fila.puntos, fila.ejemplo, fila.errores = q.get('puntos', []), q.get('ejemplo', ''), q.get('errores', [])
+            fila.seguimiento = q.get('seguimiento', [])
+            db.add(fila)
+    usadas = set(db.scalars(select(models.Turno.pregunta_id).distinct()))
+    for q in existentes.values():
+        if q.id not in usadas:
+            db.delete(q)
 
     for pid, grupos in datos['recursos'].items():
         for tipo, lista in grupos.items():
@@ -71,7 +82,10 @@ def cargar(db: Session, datos: dict) -> dict:
 
 
 def leer_archivo() -> dict:
-    return json.loads(ARCHIVO.read_text(encoding='utf-8'))
+    datos = json.loads(ARCHIVO.read_text(encoding='utf-8'))
+    if HABILIDAD_DE_PREGUNTA.exists():
+        datos['pregunta_habilidad'] = json.loads(HABILIDAD_DE_PREGUNTA.read_text(encoding='utf-8'))
+    return datos
 
 
 if __name__ == '__main__':

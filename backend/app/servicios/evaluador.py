@@ -29,6 +29,7 @@ class _SalidaModelo(BaseModel):
     errores_cometidos: list[int] = []
     claridad: int = Field(ge=1, le=5)
     tiene_ejemplo: bool
+    en_tema: bool = True  # false si la respuesta habla de otra cosa que la pregunta
     comentario: str = Field(max_length=600)
     pista: str = Field(default='', max_length=300)
 
@@ -66,6 +67,12 @@ def cubre_aprox(punto: str, respuesta: str, umbral: float = 0.4) -> bool:
 _EJEMPLO = re.compile(r'por ejemplo|ejemplo|imagina|supongamos|for example|for instance|e\.g\.|\d')
 
 
+def en_tema_aprox(p: models.PreguntaEntrevista, respuesta: str) -> bool:
+    """¿La respuesta comparte al menos alguna palabra clave con la pregunta o su referencia?"""
+    referencia = _raices(' '.join([p.pregunta, p.tema, p.respuesta, *p.puntos]))
+    return bool(_raices(respuesta) & referencia)
+
+
 def _aproximado(p: models.PreguntaEntrevista, respuesta: str) -> dict:
     palabras = len(respuesta.split())
     claridad = 1 if palabras < 5 else 2 if palabras < 15 else 3 if palabras < 40 else 4
@@ -74,6 +81,7 @@ def _aproximado(p: models.PreguntaEntrevista, respuesta: str) -> dict:
         'errores_cometidos': [],
         'claridad': claridad,
         'tiene_ejemplo': bool(_EJEMPLO.search(normalizar(respuesta))),
+        'en_tema': en_tema_aprox(p, respuesta),
         'comentario': '',
         'pista': '',
     }
@@ -100,7 +108,8 @@ def _prompt(p: models.PreguntaEntrevista, respuesta: str, idioma: str) -> list[d
         f'{envolver(respuesta)}\n\n'
         f'Devuelve: "cubiertos" = lista de {len(p.puntos)} valores true/false, uno por punto clave en orden '
         '(true solo si la respuesta lo menciona con sus palabras); "errores_cometidos" = números de los errores comunes que comete; '
-        '"claridad" de 1 a 5; "tiene_ejemplo" true/false; "comentario"; "pista".'
+        '"claridad" de 1 a 5; "tiene_ejemplo" true/false; '
+        '"en_tema" = false si la respuesta habla de otra cosa y no contesta la pregunta; "comentario"; "pista".'
     )
     return [{'role': 'system', 'content': sistema}, {'role': 'user', 'content': usuario}]
 
@@ -130,6 +139,8 @@ def _con_ia(p: models.PreguntaEntrevista, respuesta: str, idioma: str) -> dict:
         apoyo = [cubre_aprox(x, respuesta, umbral=0.15) for x in p.puntos]
         union = [(ia and ok) or b for ia, ok, b in zip(datos['cubiertos'], apoyo, aprox)]
         ejemplo = datos['tiene_ejemplo'] or bool(_EJEMPLO.search(normalizar(respuesta)))
+        # Si cubre algún punto, sí está en el tema aunque el modelo diga lo contrario.
+        datos['en_tema'] = datos['en_tema'] or any(union)
         if union != datos['cubiertos'] or ejemplo != datos['tiene_ejemplo']:
             datos['cubiertos'], datos['tiene_ejemplo'] = union, ejemplo
             datos['comentario'] = ''
@@ -154,14 +165,19 @@ def _notas(datos: dict, n_puntos: int, alertas: list[str]) -> dict[str, int]:
     cubiertos = sum(datos['cubiertos'])
     cobertura = cubiertos / n_puntos if n_puntos else 0.0
     exactitud = 5 - 2 * len(datos['errores_cometidos'])
+    claridad = datos['claridad']
+    ejemplo = 4 if datos['tiene_ejemplo'] else 2
     if cobertura == 0:
-        exactitud = min(exactitud, 2)  # no dijo nada correcto que se pueda comprobar
+        # No dijo nada correcto que se pueda comprobar: una respuesta clara o con ejemplo no vale si no contesta.
+        exactitud, claridad, ejemplo = min(exactitud, 2), min(claridad, 2), 1
     notas = {
         'exactitud': exactitud,
         'completitud': 1 + round(4 * cobertura),
-        'claridad': datos['claridad'],
-        'ejemplo': 4 if datos['tiene_ejemplo'] else 2,
+        'claridad': claridad,
+        'ejemplo': ejemplo,
     }
+    if not datos.get('en_tema', True) and cubiertos == 0:
+        notas = dict.fromkeys(notas, 1)  # habla de otra cosa: la nota mínima
     if alertas and any('instrucciones' in a for a in alertas):
         notas = {k: min(v, 2) for k, v in notas.items()}  # intentar manipular a la IA no da puntos
     return {k: max(1, min(5, v)) for k, v in notas.items()}
@@ -181,6 +197,8 @@ def evaluar(p: models.PreguntaEntrevista, respuesta_cruda: str, idioma: Literal[
         metodo, detalle_ia = 'aproximado', str(e)
         datos = _aproximado(p, respuesta)
 
+    if not datos.get('en_tema', True) and not any(datos['cubiertos']):
+        alertas = [*alertas, 'Tu respuesta no contesta esta pregunta: habla de otro tema.']
     notas = _notas(datos, len(p.puntos), alertas)
     bien = [x for x, ok in zip(p.puntos, datos['cubiertos']) if ok]
     falto = [x for x, ok in zip(p.puntos, datos['cubiertos']) if not ok]

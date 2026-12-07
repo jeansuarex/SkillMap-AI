@@ -7,7 +7,7 @@ import { HABILIDADES } from '../data/catalogo.js'
 import { useAbrirHabilidad } from '../lib/modal.jsx'
 
 export default function Ruta() {
-  const { plan, completadas, saberes, toggleHabilidad, horasSemana } = useAppState()
+  const { plan, completadas, saberes, horasSemana } = useAppState()
   const abrir = useAbrirHabilidad()
   if (plan.length === 0) return <SinPosiciones />
 
@@ -46,7 +46,7 @@ export default function Ruta() {
                     const req = s.req.filter((r) => fases.some((x) => x.habilidades.includes(r)))
                     return (
                       <li key={h} className={ok ? 'done' : ''}>
-                        <button className={`check ${ok ? 'on' : ''}`} onClick={() => toggleHabilidad(h)} aria-label="Marcar como aprendida">
+                        <button className={`check ${ok ? 'on' : ''}`} onClick={() => abrir(h)} aria-label={ok ? 'Dominada' : 'Ver cómo ganar Dominada'} title={ok ? 'Dominada' : 'Se gana con puntos: abre la habilidad'}>
                           {ok && <Icon name="check" size={14} />}
                         </button>
                         <div>

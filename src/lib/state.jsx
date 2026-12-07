@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react'
+import { META, puntosDe } from './puntos.js'
 
 const oscuroQuery = () => window.matchMedia('(prefers-color-scheme: dark)')
 
@@ -28,6 +29,7 @@ const INICIAL = {
   fechaInicio: null, // ISO
   historial: [], // [{ accion: 'cambiar' | 'agregar' | 'quitar', de, a, motivo, fecha }]
   pareo: {}, // habilidad (o 'mix') -> { mejor, jugadas }
+  practica: {}, // habilidad -> { explicame: mejor puntaje, entrevista: [últimos puntajes] } (para los puntos de «Dominada»)
 }
 
 export const MAX_POSICIONES = 3
@@ -54,6 +56,14 @@ export function AppStateProvider({ children }) {
   useEffect(() => {
     localStorage.setItem(CLAVE, JSON.stringify(estado))
   }, [estado])
+
+  // «Dominada» se gana con puntos (ver puntos.js): al llegar a la meta, la habilidad pasa a `completadas`.
+  const { temasHechos, pareo, practica } = estado
+  useEffect(() => {
+    const habs = new Set([...Object.keys(practica), ...Object.keys(pareo), ...Object.keys(temasHechos).map((k) => k.split('|')[0])])
+    const nuevas = [...habs].filter((h) => !estado.completadas.includes(h) && puntosDe(h, { temasHechos, pareo, practica }).total >= META)
+    if (nuevas.length) setEstado((e) => ({ ...e, completadas: [...e.completadas, ...nuevas.filter((h) => !e.completadas.includes(h))] }))
+  }, [temasHechos, pareo, practica, estado.completadas])
 
   // Tema: 'auto' sigue al sistema operativo.
   const [sistemaOscuro, setSistemaOscuro] = useState(() => oscuroQuery().matches)
@@ -116,14 +126,16 @@ export function AppStateProvider({ children }) {
         if (e.seleccion.length >= MAX_POSICIONES) return e // límite: máximo 3 posiciones
         return { ...e, seleccion: [...e.seleccion, id] }
       }),
-    toggleHabilidad: (id) =>
-      setEstado((e) => ({
-        ...e,
-        saberes: Object.fromEntries(Object.entries(e.saberes).filter(([k]) => k !== id)),
-        completadas: e.completadas.includes(id)
-          ? e.completadas.filter((x) => x !== id)
-          : [...e.completadas, id],
-      })),
+    // Guarda el resultado de una práctica con IA. tipo: 'explicame' (se queda el mejor) | 'entrevista' (últimos 10).
+    registrarPractica: (h, tipo, puntaje) =>
+      h &&
+      setEstado((e) => {
+        const p = e.practica[h] || {}
+        const nuevo = tipo === 'explicame'
+          ? { ...p, explicame: Math.max(p.explicame || 0, puntaje) }
+          : { ...p, entrevista: [...(p.entrevista || []), puntaje].slice(-10) }
+        return { ...e, practica: { ...e.practica, [h]: nuevo } }
+      }),
     toggleTema: (k) =>
       setEstado((e) => {
         const t = { ...e.temasHechos }

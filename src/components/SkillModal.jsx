@@ -5,11 +5,13 @@ import { TEMAS } from '../data/temas.js'
 import { TARJETAS } from '../data/preguntas.js'
 import Preguntas from './Preguntas.jsx'
 import { useAppState } from '../lib/state.jsx'
+import AgenteHabilidad from './AgenteHabilidad.jsx'
+import PuntosDominada from './PuntosDominada.jsx'
 
 const NIVEL = ['', 'Fundamentos', 'Intermedio', 'Avanzado']
 
 export default function SkillModal({ id, onClose, onOpen }) {
-  const { completadas, toggleHabilidad, temasHechos, toggleTema } = useAppState()
+  const { completadas, temasHechos, toggleTema } = useAppState()
   const cerrarRef = useRef(null)
   const h = HABILIDADES[id]
   const info = TEMAS[id]
@@ -93,6 +95,10 @@ export default function SkillModal({ id, onClose, onOpen }) {
             </div>
           )}
 
+          <PuntosDominada id={id} onClose={onClose} />
+
+          <AgenteHabilidad key={id} id={id} />
+
           <section className="modal-qa">
             <h3>Preguntas de repaso</h3>
             <Preguntas items={TARJETAS[id]} etiqueta={(q) => q.rama && <span className="pill qa-tag">{q.rama}</span>} />
@@ -131,10 +137,8 @@ export default function SkillModal({ id, onClose, onOpen }) {
         </div>
 
         <footer className="modal-foot">
-          <span className="muted small">Marca los temas a medida que los estudias.</span>
-          <button className={`btn ${hecho ? '' : 'btn-primary'}`} onClick={() => toggleHabilidad(id)}>
-            {hecho ? <><Icon name="check" size={16} /> Aprendida</> : 'Marcar habilidad como aprendida'}
-          </button>
+          <span className="muted small">Marca los temas a medida que los estudias: suman puntos para «Dominada».</span>
+          {hecho && <span className="pill pill-ok"><Icon name="check" size={14} /> Dominada</span>}
         </footer>
       </div>
     </div>

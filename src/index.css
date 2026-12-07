@@ -856,3 +856,20 @@ li.open .qa-q { background: var(--soft); }
 .ent-areas li { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding: 3px 0; }
 .chat-lang { gap: 6px; }
 @media (max-width: 900px) { .interview { grid-template-columns: 1fr; } }
+
+/* Puntos de «Dominada» y Agente de Habilidades (modal de cada habilidad) */
+.puntos-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.modal-qa h3 { display: flex; align-items: center; gap: 6px; }
+.puntos-barra { position: relative; overflow: visible; flex: none; }
+.puntos-barra > span { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--danger); border-radius: 2px; }
+.puntos-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.puntos-lista li { display: grid; grid-template-columns: 130px 1fr auto; gap: 10px; align-items: baseline; }
+.puntos-acciones { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.agente-ctrl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.agente-ctrl .segmented { flex: 1 1 320px; }
+.agente-duda { flex: 1 1 220px; border: 1.5px solid var(--line-strong); border-radius: 8px; padding: 9px 12px; background: var(--card); color: var(--text); font-size: 14px; }
+.agente-res { display: flex; flex-direction: column; gap: 8px; line-height: 1.55; }
+.agente-lista { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 3px; }
+@media (max-width: 640px) { .puntos-lista li { grid-template-columns: 1fr auto; } .puntos-lista li .muted { display: none; } }
+.ent-repasar { display: flex; flex-direction: column; gap: 6px; }
+.ent-repasar li { display: flex; align-items: center; justify-content: space-between; gap: 10px; }

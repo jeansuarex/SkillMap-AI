@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import Icon from '../components/Icon.jsx'
 import { useAppState } from '../lib/state.jsx'
 import { api } from '../lib/api.js'
@@ -15,7 +16,19 @@ const CRITERIOS = { exactitud: 'Exactitud', completitud: 'Completitud', claridad
 const NIVELES = { basica: 'Básica', intermedia: 'Intermedia', avanzada: 'Avanzada' }
 
 export default function Entrevistas() {
-  const [modo, setModo] = useState('entrevista')
+  // ?explicame=<habilidad> o ?pregunta=<id>: llega desde «Practicar con Explícamelo» (modal o «Para repasar»).
+  // Se guarda el pedido (con un número para reiniciar Explícamelo) y se limpia la URL.
+  const [params, setParams] = useSearchParams()
+  const [pedido, setPedido] = useState(null)
+  const [modo, setModo] = useState(params.get('explicame') || params.get('pregunta') ? 'explicame' : 'entrevista')
+  useEffect(() => {
+    const habilidadId = params.get('explicame')
+    const preguntaId = params.get('pregunta') ? Number(params.get('pregunta')) : null
+    if (!habilidadId && !preguntaId) return
+    setPedido({ habilidadId, preguntaId, n: Date.now() })
+    setModo('explicame')
+    setParams({}, { replace: true })
+  }, [params, setParams])
   const [ia, setIa] = useState(null)
   useEffect(() => {
     api('/ia/estado').then(setIa).catch((e) => setIa({ disponible: false, detalle: e.message, caido: true }))
@@ -34,7 +47,9 @@ export default function Entrevistas() {
         </div>
         <EstadoIA ia={ia} />
       </div>
-      {ia?.caido ? <SinBackend mensaje={ia.detalle} /> : modo === 'entrevista' ? <Entrevista /> : <Explicame />}
+      {ia?.caido ? <SinBackend mensaje={ia.detalle} /> : modo === 'entrevista'
+        ? <Entrevista />
+        : <Explicame key={pedido?.n || 0} inicio={pedido} />}
     </div>
   )
 }
@@ -80,7 +95,7 @@ function Idioma({ valor, onChange }) {
 // ---------------- Entrevista ----------------
 
 function Entrevista() {
-  const { plan, idiomaEntrevista, actualizar } = useAppState()
+  const { plan, idiomaEntrevista, actualizar, registrarPractica } = useAppState()
   const [conf, setConf] = useState({ posicionId: plan[0] || 'ds', tipo: 'mixta', nivel: 'mixto', cantidad: 5 })
   const [sesion, setSesion] = useState(null)
   const [cargando, setCargando] = useState('')
@@ -96,6 +111,8 @@ function Entrevista() {
     setError(''); setCargando('El Agente Evaluador está revisando tu respuesta…')
     try {
       const r = await api(`/entrevistas/${sesion.id}/responder`, { method: 'POST', body: JSON.stringify({ respuesta: texto }) })
+      const t = r.sesion.turnos.at(-1)
+      if (t && t.pregunta.tipo !== 'conductual') registrarPractica(t.pregunta.habilidad, 'entrevista', r.evaluacion.puntaje)
       setSesion(r.sesion)
     } catch (e) { setError(e.message) }
     setCargando('')
@@ -162,7 +179,7 @@ function Entrevista() {
               {!sesion.preguntaActual && sesion.estado === 'en_curso' && !cargando && (
                 <button className="btn btn-primary ent-fin" onClick={terminar}>Ver resumen de la entrevista</button>
               )}
-              {sesion.resumen && <Resumen r={sesion.resumen} />}
+              {sesion.resumen && <Resumen r={sesion.resumen} onPracticar={(id) => setParams({ pregunta: String(id) })} />}
             </>
           )}
           {cargando && <p className="ent-cargando"><span className="ent-spin" /> {cargando}</p>}
@@ -254,7 +271,7 @@ function ListaPuntos({ icono, titulo, items }) {
   )
 }
 
-function Resumen({ r }) {
+function Resumen({ r, onPracticar }) {
   return (
     <div className="ent-resumen">
       <h3>Resumen · {r.puntaje}/100</h3>
@@ -274,7 +291,12 @@ function Resumen({ r }) {
       {r.repasar?.length > 0 && (
         <>
           <p className="small"><strong>Para repasar</strong> (menos de 60 puntos)</p>
-          <ul>{r.repasar.map((x) => <li key={x.pregunta} className="small">{x.pregunta} <span className="muted">· {x.area} · {x.puntaje}</span></li>)}</ul>
+          <ul className="ent-repasar">{r.repasar.map((x) => (
+            <li key={x.pregunta} className="small">
+              <span>{x.pregunta} <span className="muted">· {x.area} · {x.puntaje}</span></span>
+              {x.preguntaId && <button className="btn btn-sm" onClick={() => onPracticar(x.preguntaId)}><Icon name="refresh" size={12} /> Practicar con Explícamelo</button>}
+            </li>
+          ))}</ul>
         </>
       )}
     </div>
@@ -283,21 +305,33 @@ function Resumen({ r }) {
 
 // ---------------- Explícamelo ----------------
 
-function Explicame() {
-  const { plan, idiomaEntrevista } = useAppState()
+function Explicame({ inicio }) {
+  const { plan, idiomaEntrevista, registrarPractica } = useAppState()
   const [posicionId, setPosicionId] = useState(plan[0] || 'ds')
   const [sesion, setSesion] = useState(null)
   const [cargando, setCargando] = useState('')
   const [error, setError] = useState('')
 
-  const nueva = async () => {
+  const nueva = async (extra = {}) => {
     setError(''); setCargando('Eligiendo una pregunta…')
-    try { setSesion(await api('/explicame', { method: 'POST', body: JSON.stringify({ posicionId, idioma: idiomaEntrevista || 'es' }) })) } catch (e) { setError(e.message) }
+    try { setSesion(await api('/explicame', { method: 'POST', body: JSON.stringify({ posicionId, idioma: idiomaEntrevista || 'es', ...extra }) })) } catch (e) { setError(e.message) }
     setCargando('')
   }
+  // Llega con una habilidad o una pregunta: empieza sola (una vez, aunque StrictMode repita el efecto).
+  const arrancado = useRef(false)
+  useEffect(() => {
+    if (!inicio || arrancado.current) return
+    arrancado.current = true
+    nueva(inicio.preguntaId ? { preguntaId: inicio.preguntaId } : { habilidadId: inicio.habilidadId })
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
   const intentar = async (texto) => {
     setError(''); setCargando('Revisando tu intento…')
-    try { setSesion((await api(`/explicame/${sesion.id}/intento`, { method: 'POST', body: JSON.stringify({ respuesta: texto }) })).sesion) } catch (e) { setError(e.message) }
+    try {
+      const r = await api(`/explicame/${sesion.id}/intento`, { method: 'POST', body: JSON.stringify({ respuesta: texto }) })
+      const t = r.sesion.turnos.at(-1)
+      registrarPractica(t?.pregunta.habilidad, 'explicame', r.evaluacion.puntaje)
+      setSesion(r.sesion)
+    } catch (e) { setError(e.message) }
     setCargando('')
   }
   const cerrar = async () => {
@@ -313,7 +347,7 @@ function Explicame() {
         <div className="interview-side">
           <p className="small muted">Una sola pregunta. Explícala, recibe feedback y vuelve a intentarlo hasta dejarla bien (máximo 5 intentos). Al cerrar ves la respuesta modelo.</p>
           <SelectorPuesto valor={posicionId} onChange={setPosicionId} />
-          <button className="btn btn-primary" onClick={nueva} disabled={!!cargando}><Icon name="refresh" size={16} /> {sesion ? 'Otra pregunta' : 'Empezar'}</button>
+          <button className="btn btn-primary" onClick={() => nueva()} disabled={!!cargando}><Icon name="refresh" size={16} /> {sesion ? 'Otra pregunta' : 'Empezar'}</button>
           {sesion?.estado === 'en_curso' && sesion.turnos.length > 0 && <button className="btn" onClick={cerrar} disabled={!!cargando}>Cerrar y ver respuesta modelo</button>}
         </div>
         <div className="chat">
