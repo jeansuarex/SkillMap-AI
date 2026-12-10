@@ -25,6 +25,8 @@ export default function Entrevistas() {
     const habilidadId = params.get('explicame')
     const preguntaId = params.get('pregunta') ? Number(params.get('pregunta')) : null
     if (!habilidadId && !preguntaId) return
+    // Intencional: el pedido viene de la URL (sistema externo) y la URL se limpia enseguida.
+    // eslint-disable-next-line react/set-state-in-effect
     setPedido({ habilidadId, preguntaId, n: Date.now() })
     setModo('explicame')
     setParams({}, { replace: true })

@@ -62,6 +62,8 @@ export function AppStateProvider({ children }) {
   useEffect(() => {
     const habs = new Set([...Object.keys(practica), ...Object.keys(pareo), ...Object.keys(temasHechos).map((k) => k.split('|')[0])])
     const nuevas = [...habs].filter((h) => !estado.completadas.includes(h) && puntosDe(h, { temasHechos, pareo, practica }).total >= META)
+    // Intencional: «Dominada» se guarda en `completadas` (persiste en localStorage), no se deriva en cada render.
+    // eslint-disable-next-line react/set-state-in-effect
     if (nuevas.length) setEstado((e) => ({ ...e, completadas: [...e.completadas, ...nuevas.filter((h) => !e.completadas.includes(h))] }))
   }, [temasHechos, pareo, practica, estado.completadas])
 

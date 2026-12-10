@@ -19,6 +19,7 @@ export default function CambiarObjetivo({ nuevo, reemplazar, onClose, onHecho })
   const [viejo, setViejo] = useState(reemplazar || (objetivos.length === 1 ? objetivos[0] : null))
   const [motivo, setMotivo] = useState('')
   const [confirmo, setConfirmo] = useState(false)
+  const [ahora] = useState(() => Date.now()) // la hora se lee una vez, no en cada render
 
   useEffect(() => {
     const tecla = (e) => e.key === 'Escape' && onClose()
@@ -33,7 +34,7 @@ export default function CambiarObjetivo({ nuevo, reemplazar, onClose, onHecho })
   const destino = porId[nuevo]
   const actual = viejo ? porId[viejo] : null
   const quedan = objetivos.filter((x) => x !== viejo) // los que siguen en el plan
-  const semanas = fechaInicio ? Math.max(1, Math.round((Date.now() - new Date(fechaInicio)) / (7 * 864e5))) : 0
+  const semanas = fechaInicio ? Math.max(1, Math.round((ahora - new Date(fechaInicio)) / (7 * 864e5))) : 0
 
   let resumen = null
   if (actual) {

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '../components/Icon.jsx'
 import { Pendiente } from '../components/EnProceso.jsx'
@@ -9,6 +10,7 @@ import { HABILIDADES, POSICIONES, porId } from '../data/catalogo.js'
 
 export default function Inicio() {
   const { plan, completadas, saberes, horasSemana, nombre, fechaInicio, plazoMeses, compararCon, actualizar } = useAppState()
+  const [ahora] = useState(() => Date.now()) // la hora se lee una vez, no en cada render
   // "Comparar con" es solo una vista previa: se puede mientras tengas menos de 3 objetivos.
   const puedeComparar = plan.length < 3
   const otra = puedeComparar && compararCon && !plan.includes(compararCon) && porId[compararCon] ? compararCon : null
@@ -23,7 +25,7 @@ export default function Inicio() {
 
   if (plan.length === 0) return null
   const metas = mapa.posiciones
-  const semanaActual = fechaInicio ? Math.max(1, Math.ceil((Date.now() - new Date(fechaInicio)) / (7 * 864e5))) : 1
+  const semanaActual = fechaInicio ? Math.max(1, Math.ceil((ahora - new Date(fechaInicio)) / (7 * 864e5))) : 1
   const semanasPlazo = Math.round(plazoMeses * 4.33)
   const vasBien = semanaActual + semanas <= semanasPlazo
 

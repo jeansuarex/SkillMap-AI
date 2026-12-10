@@ -1,7 +1,7 @@
 // Recursos recomendados por posición (curados a mano).
 // costo: 'gratis' | 'freemium' | 'pago'. Los precios y la vigencia de las
 // certificaciones cambian: conviene revisarlos en la página oficial.
-// precio (opcional, certificaciones): precio en EE. UU. revisado el 2026-11-28; varía por país.
+// precio (opcional, certificaciones): precio en EE. UU. revisado el 2026-12-09; varía por país.
 
 export const RECURSOS = {
   ds: {
@@ -70,11 +70,11 @@ export const RECURSOS = {
     certificaciones: [
       { nombre: 'Google Data Analytics Professional Certificate', emisor: 'Google · Coursera', nivel: 'Inicial', costo: 'pago', precio: '49 USD/mes · unos 6 meses' },
       { nombre: 'Data Analysis with Python', emisor: 'freeCodeCamp', nivel: 'Inicial', costo: 'gratis', precio: 'Gratis · 5 proyectos' },
-      { nombre: 'Tableau Desktop Specialist', emisor: 'Tableau · Salesforce', nivel: 'Inicial', costo: 'pago', precio: '100 USD el examen' },
-      { nombre: 'Data Analyst Associate', emisor: 'DataCamp', nivel: 'Intermedio', costo: 'pago', precio: 'Incluido en DataCamp Premium · 25 USD/mes' },
+      { nombre: 'Salesforce Certified Tableau Desktop Foundations', emisor: 'Tableau · Salesforce (antes Tableau Desktop Specialist)', nivel: 'Inicial', costo: 'pago', precio: '75 USD el examen · reintento gratis' },
+      { nombre: 'Data Analyst Associate', emisor: 'DataCamp', nivel: 'Intermedio', costo: 'pago', precio: 'Incluido en DataCamp Premium · unos 28 USD/mes con pago anual (35 USD mes a mes)' },
       { nombre: 'Microsoft Office Specialist: Excel Expert (MO-211)', emisor: 'Microsoft · Certiport', nivel: 'Intermedio', costo: 'pago', precio: '100 USD el examen' },
       { nombre: 'Power BI Data Analyst Associate (PL-300)', emisor: 'Microsoft', nivel: 'Intermedio', costo: 'pago', precio: '165 USD el examen' },
-      { nombre: 'Tableau Certified Data Analyst', emisor: 'Tableau · Salesforce', nivel: 'Intermedio', costo: 'pago', precio: '250 USD el examen' },
+      { nombre: 'Salesforce Certified Tableau Data Analyst', emisor: 'Tableau · Salesforce (antes Tableau Certified Data Analyst)', nivel: 'Intermedio', costo: 'pago', precio: '200 USD el examen · reintento 100 USD' },
       { nombre: 'Fabric Analytics Engineer Associate (DP-600)', emisor: 'Microsoft', nivel: 'Avanzado', costo: 'pago', precio: '165 USD el examen' },
     ],
     libros: [
