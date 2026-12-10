@@ -122,5 +122,6 @@ docker compose up -d postgres                  (en la raíz)
 DATABASE_URL=postgresql+pg8000://skillmap:skillmap@localhost:5432/skillmap   (en backend/.env)
 uv run python -m alembic upgrade head          (activa pgvector y crea el índice HNSW)
 uv run python -m app.cargar_datos
-uv run python -m app.indexar_rag
+uv run python -m app.copiar_sqlite_a_postgres   (opcional: cuentas, ofertas, trazas y embeddings de skillmap.db)
+uv run python -m app.indexar_rag              (si se copiaron los embeddings, no recalcula nada)
 ```
