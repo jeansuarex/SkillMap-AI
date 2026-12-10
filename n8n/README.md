@@ -12,7 +12,11 @@
 
 Por qué la búsqueda la hace el backend y no un nodo de n8n: así la clave del proveedor, las reglas para no repetir y la extracción de habilidades viven en un solo lugar y tienen pruebas (`backend/tests/test_ofertas.py`). n8n decide **cuándo** se corre y qué se hace con el resultado.
 
-⚠️ El flujo no se ha importado todavía en un n8n real: revisa que los nodos carguen bien.
+Probado en n8n 3.5.5: el flujo se importa y sus nodos cargan. También se puede importar por consola:
+`docker compose exec n8n n8n import:workflow --input=/flujos/ofertas-panama.json` (en Git Bash, antes `export MSYS_NO_PATHCONV=1`).
+`docker compose` toma `CLAVE_INGESTA` de un `.env` en la raíz (no se sube a Git).
+
+⚠️ Falta correrlo de punta a punta: el backend tiene que escuchar en `--host 0.0.0.0` para que el contenedor lo alcance, y cada corrida gasta 10 búsquedas de SerpApi.
 
 ## Próximos flujos
 - Recordatorios de estudio y resumen de progreso por correo.
