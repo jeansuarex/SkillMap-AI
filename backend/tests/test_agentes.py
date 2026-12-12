@@ -59,7 +59,7 @@ def test_busqueda_vectorial_en_sqlite(monkeypatch):
     engine = create_engine('sqlite://', connect_args={'check_same_thread': False}, poolclass=StaticPool)
     Base.metadata.create_all(engine)
     S = sessionmaker(engine, expire_on_commit=False)
-    monkeypatch.setattr(rag, 'embeber', lambda textos, consulta=False: [_vector_falso(t) for t in textos])
+    monkeypatch.setattr(rag, 'embeber', lambda textos, consulta=False, **k: [_vector_falso(t) for t in textos])
     with S() as db:
         cargar(db, leer_archivo())
         r = rag.indexar(db)
@@ -74,6 +74,28 @@ def test_sin_ollama_cae_a_palabras(db, monkeypatch):
         raise rag.SinEmbeddings('apagado')
     monkeypatch.setattr(rag, 'embeber', falla)
     assert rag.estado(db)['metodo'] == 'palabras'
+
+
+_EMBEBER_REAL = rag.embeber  # el de verdad (conftest lo reemplaza en cada prueba)
+
+
+def test_ollama_cerrado_no_se_reintenta_en_cada_busqueda(monkeypatch):
+    """En Windows cada intento contra un puerto cerrado tarda ~2 s: tras fallar, no se vuelve a probar enseguida."""
+    import httpx
+    intentos = []
+
+    def rechaza(*a, **k):
+        intentos.append(1)
+        raise httpx.ConnectError('rechazada')
+    monkeypatch.setattr(rag.httpx, 'post', rechaza)
+    monkeypatch.setattr(rag, '_ollama_caido_hasta', 0.0)
+    for _ in range(3):
+        with pytest.raises(rag.SinEmbeddings):
+            _EMBEBER_REAL(['docker'], consulta=True)
+    assert len(intentos) == 1
+    with pytest.raises(rag.SinEmbeddings):
+        _EMBEBER_REAL(['docker'], consulta=True, forzar=True)  # el estado sí prueba de verdad
+    assert len(intentos) == 2
 
 
 # ---------- MCP ----------

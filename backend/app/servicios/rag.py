@@ -14,6 +14,7 @@ from __future__ import annotations
 import hashlib
 import math
 import re
+import time
 from collections import Counter
 from collections.abc import Iterator
 from dataclasses import dataclass
@@ -84,14 +85,29 @@ def documentos(db: Session) -> Iterator[Doc]:
 
 # ---------- Embeddings ----------
 
-def embeber(textos: list[str], consulta: bool = False) -> list[list[float]]:
-    """nomic-embed-text pide un prefijo según el uso. Devuelve vectores normalizados (coseno = producto punto)."""
+# En Windows, conectarse a un puerto cerrado tarda ~2,2 s en fallar. Sin esto, cada búsqueda con Ollama cerrado
+# perdía ese tiempo (medido con Playwright: 8 búsquedas del Planificador = ~17 s de un plan de 24 s).
+# Tras un fallo de conexión se va directo a palabras clave durante REINTENTO_OLLAMA segundos.
+REINTENTO_OLLAMA = 60
+_ollama_caido_hasta = 0.0
+
+
+def embeber(textos: list[str], consulta: bool = False, forzar: bool = False) -> list[list[float]]:
+    """nomic-embed-text pide un prefijo según el uso. Devuelve vectores normalizados (coseno = producto punto).
+    `forzar` prueba la conexión aunque Ollama haya fallado hace poco."""
+    global _ollama_caido_hasta
+    if not forzar and time.monotonic() < _ollama_caido_hasta:
+        raise SinEmbeddings('Ollama no respondía hace un momento: se usan palabras clave')
     prefijo = 'search_query: ' if consulta else 'search_document: '
     try:
-        r = httpx.post(f'{settings.ollama_url}/api/embed', timeout=120,
+        r = httpx.post(f'{settings.ollama_url}/api/embed', timeout=httpx.Timeout(120, connect=5),
                        json={'model': settings.rag_modelo, 'input': [prefijo + t[:MAX_TEXTO] for t in textos]})
+    except (httpx.ConnectError, httpx.ConnectTimeout) as e:
+        _ollama_caido_hasta = time.monotonic() + REINTENTO_OLLAMA
+        raise SinEmbeddings(f'Ollama no responde: {e}') from e
     except httpx.HTTPError as e:
         raise SinEmbeddings(f'Ollama no responde: {e}') from e
+    _ollama_caido_hasta = 0.0
     if r.status_code != 200:
         raise SinEmbeddings(f'Ollama respondió {r.status_code}: {r.text[:150]} (¿falta «ollama pull {settings.rag_modelo}»?)')
     return [_normalizar(v) for v in r.json()['embeddings']]
@@ -255,7 +271,7 @@ def estado(db: Session) -> dict:
     total = len(db.scalars(select(models.Fragmento.id)).all())
     con_vector = len(db.scalars(select(models.Fragmento.id).where(models.Fragmento.embedding.is_not(None))).all())
     try:
-        embeber(['prueba'], consulta=True)
+        embeber(['prueba'], consulta=True, forzar=True)
         ollama = True
     except SinEmbeddings:
         ollama = False
