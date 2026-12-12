@@ -20,7 +20,16 @@ def test_fuera_de_tema_con_ia_saca_la_minima(db, monkeypatch):
         'cubiertos': [False] * len(p.puntos), 'errores_cometidos': [], 'claridad': 5, 'tiene_ejemplo': True,
         'en_tema': False, 'comentario': 'Habla de otra cosa.', 'pista': ''})
     ev = evaluador.evaluar(p, 'Me gusta el fútbol y el domingo jugamos un partido de 3 contra 3.')
-    assert ev['puntaje'] == 20 and any('otro tema' in a for a in ev['alertas'])
+    assert ev['puntaje'] == 0 and any('otro tema' in a for a in ev['alertas'])
+
+
+def test_la_nota_distingue_cuanto_cubres():
+    """Antes las 4 notas pesaban igual: cubrir 2 de 5 puntos daba 80, como cubrir 4 de 5."""
+    notas = {'exactitud': 5, 'claridad': 4, 'ejemplo': 4}
+    dos = evaluador.puntaje({**notas, 'completitud': 3}, 2 / 5)
+    cuatro = evaluador.puntaje({**notas, 'completitud': 4}, 4 / 5)
+    assert dos <= 70 and cuatro >= 80 and cuatro - dos >= 15
+    assert evaluador.puntaje(dict.fromkeys(['exactitud', 'completitud', 'claridad', 'ejemplo'], 5), 1.0) == 100
 
 
 def test_sin_cubrir_nada_claridad_y_ejemplo_no_suman(db):

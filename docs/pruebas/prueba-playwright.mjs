@@ -112,6 +112,9 @@ try {
   }
   await paso('Entrevista', 'Ver resumen de la entrevista', () => page.getByRole('button', { name: /Ver resumen|Terminar y ver resumen/ }).first().click(), esperarCarga)
 
+  await paso('Entrevista', 'Ver respuesta modelo con puntos clave', () => page.getByRole('button', { name: 'Ver respuesta modelo' }).first().click(),
+    (t) => page.getByText('Una respuesta completa también incluye').first().waitFor({ timeout: t }))
+
   // ── Explícamelo ──
   await paso('Explícamelo', 'Cambiar a modo Explícamelo', () => page.getByRole('radio', { name: /Explícamelo/ }).click(), (t) => page.getByRole('button', { name: 'Empezar' }).waitFor({ timeout: t }))
   await paso('Explícamelo', 'Empezar (pedir pregunta)', () => page.getByRole('button', { name: 'Empezar' }).click(), (t) => page.locator('.chat textarea').waitFor({ timeout: t }))
@@ -123,7 +126,8 @@ try {
   // ── Asistente IA (coordinador multiagente) ──
   await irA('Asistente IA', (t) => page.locator('.asis-entrada').waitFor({ timeout: t }))
   const ejemplos = ['No entiendo qué es Docker', 'Quiero ser ingeniero de MLOps, tengo 10 horas a la semana', 'Hazme un plan para mis objetivos', 'Quiero practicar una entrevista']
-  for (const ej of ejemplos) {
+  for (const [i, ej] of ejemplos.entries()) {
+    if (i) await mirar(30000) // Groq gratis: 8000 tokens/min; en una demo hay tiempo entre pedidos
     await paso('Asistente IA', `«${ej}»`, () => page.getByRole('button', { name: ej }).click(),
       async (t) => { await esperarCarga(t); await page.locator('.asis-respuesta').waitFor({ timeout: t }) }, 300000,
       async () => (await page.locator('.asis-respuesta .chips').innerText()).replace(/\s*\n\s*/g, ' · '))

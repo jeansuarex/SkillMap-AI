@@ -75,7 +75,7 @@ def test_evaluador_con_ia_calcula_las_notas(monkeypatch, pregunta):
                                 'comentario': 'Muy bien.', 'pista': ''})
     ev = evaluador.evaluar(pregunta, ' '.join(pregunta.puntos))  # la respuesta sí contiene los puntos
     assert ev['metodo'] == 'ia' and ev['notas'] == {'exactitud': 5, 'completitud': 5, 'claridad': 5, 'ejemplo': 4}
-    assert ev['puntaje'] == 95 and ev['comentario'] == 'Muy bien.'
+    assert ev['puntaje'] == 96 and ev['comentario'] == 'Muy bien.'  # ejemplo 4/5 pesa 15 %
 
 
 def test_evaluador_corrige_salidas_raras_del_modelo(monkeypatch, pregunta):
@@ -223,3 +223,19 @@ def test_estado_muestra_la_cadena(monkeypatch):
     monkeypatch.setattr(llm, '_estado_ollama', lambda: {'proveedor': 'ollama', 'modelo': 'qwen2.5:3b', 'disponible': True, 'detalle': 'local'})
     e = llm.estado()
     assert e['proveedor'] == 'ollama' and [x['proveedor'] for x in e['cadena']] == ['openai', 'ollama']
+
+
+def test_ollama_cerrado_no_se_reintenta_en_cada_llamada(monkeypatch):
+    """Si Groq falla, cada agente probaba Ollama y perdía ~2 s (Windows tarda eso en rechazar la conexión)."""
+    import httpx
+    intentos = []
+
+    def rechaza(*a, **k):
+        intentos.append(1)
+        raise httpx.ConnectError('rechazada')
+    monkeypatch.setattr(llm.httpx, 'post', rechaza)
+    monkeypatch.setattr(llm, '_ollama_caido_hasta', 0.0)
+    for _ in range(3):
+        with pytest.raises(llm.LLMNoDisponible):
+            llm._ollama([{'role': 'user', 'content': 'hola'}], {})
+    assert len(intentos) == 1

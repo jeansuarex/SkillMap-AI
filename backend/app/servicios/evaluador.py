@@ -183,6 +183,19 @@ def _notas(datos: dict, n_puntos: int, alertas: list[str]) -> dict[str, int]:
     return {k: max(1, min(5, v)) for k, v in notas.items()}
 
 
+# Peso de cada criterio en la nota de 0 a 100 (2026-12-12). Antes pesaban igual y cubrir 2 de 5 puntos clave
+# daba 80/100, lo mismo que cubrir 4 de 5 (medido con Playwright): la completitud es lo que más distingue.
+PESOS = {'completitud': 0.45, 'exactitud': 0.25, 'claridad': 0.15, 'ejemplo': 0.15}
+
+
+def puntaje(notas: dict[str, int], cobertura: float) -> int:
+    """Completitud usa la fracción real de puntos cubiertos (la nota de 1 a 5 la redondea); el resto, su nota de 1 a 5.
+    Fuera de tema (todo en 1 y nada cubierto) = 0; todo perfecto = 100."""
+    fraccion = {k: (v - 1) / 4 for k, v in notas.items()}
+    fraccion['completitud'] = max(0.0, min(1.0, cobertura))
+    return round(100 * sum(PESOS[k] * fraccion[k] for k in PESOS))
+
+
 def evaluar(p: models.PreguntaEntrevista, respuesta_cruda: str, idioma: Literal['es', 'en'] = 'es',
             anterior: dict | None = None) -> dict:
     """Evalúa una respuesta. `anterior` (la evaluación del intento previo) activa la comparación de «Explícamelo»."""
@@ -213,7 +226,7 @@ def evaluar(p: models.PreguntaEntrevista, respuesta_cruda: str, idioma: Literal[
 
     resultado = {
         'notas': notas,
-        'puntaje': round(sum(notas.values()) / (5 * len(notas)) * 100),
+        'puntaje': puntaje(notas, sum(datos['cubiertos']) / len(p.puntos) if p.puntos else 0.0),
         'bien': bien,
         'falto': falto,
         'mal': mal,

@@ -88,6 +88,8 @@ def _salida(db: Session, s: models.SesionPractica) -> dict:
             'pregunta': _pregunta_out(pregs[t.pregunta_id], s), 'intento': t.intento, 'respuesta': t.respuesta,
             'evaluacion': t.evaluacion, 'puntaje': t.puntaje,
             'respuestaModelo': pregs[t.pregunta_id].respuesta if mostrar_modelo else None,
+            # La respuesta modelo es corta: lo que pide una respuesta completa son los puntos clave (los usa el Evaluador).
+            'puntosModelo': pregs[t.pregunta_id].puntos if mostrar_modelo else None,
         } for t in s.turnos],
         'resumen': s.resumen,
         'intentosMax': MAX_INTENTOS if s.modo == 'explicame' else None,

@@ -35,16 +35,29 @@ def _segundos(valor: str | None) -> float | None:
         return None
 
 
+# Como en el RAG: con Ollama cerrado, Windows tarda ~2 s en rechazar cada conexión. Tras un fallo de conexión
+# no se vuelve a intentar durante REINTENTO_OLLAMA segundos (cuando Groq falla, cada agente perdía esos 2 s).
+REINTENTO_OLLAMA = 60
+_ollama_caido_hasta = 0.0
+
+
 def _ollama(mensajes: list[dict], esquema: dict) -> str:
+    global _ollama_caido_hasta
+    if time.monotonic() < _ollama_caido_hasta:
+        raise LLMNoDisponible('Ollama no respondía hace un momento (se reintenta en menos de un minuto)')
     try:
         r = httpx.post(
             f'{settings.ollama_url}/api/chat',
             json={'model': settings.ollama_modelo, 'messages': mensajes, 'stream': False, 'format': esquema,
                   'options': {'temperature': 0.2}},
-            timeout=settings.llm_timeout,
+            timeout=httpx.Timeout(settings.llm_timeout, connect=5),
         )
+    except (httpx.ConnectError, httpx.ConnectTimeout) as e:
+        _ollama_caido_hasta = time.monotonic() + REINTENTO_OLLAMA
+        raise LLMNoDisponible(f'Ollama no responde: {e}') from e
     except httpx.HTTPError as e:
         raise LLMNoDisponible(f'Ollama no responde: {e}') from e
+    _ollama_caido_hasta = 0.0
     if r.status_code != 200:
         raise LLMNoDisponible(f'Ollama respondió {r.status_code}: {r.text[:200]}')
     return r.json()['message']['content']

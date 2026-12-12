@@ -13,6 +13,8 @@ const T = {
   en: { entrevistador: 'Interviewer', tu: 'You', feedback: 'Feedback', placeholder: 'Type your answer… (Ctrl+Enter to send)' },
 }
 const CRITERIOS = { exactitud: 'Exactitud', completitud: 'Completitud', claridad: 'Claridad', ejemplo: 'Ejemplo' }
+// Igual que PESOS en backend/app/servicios/evaluador.py.
+const PESOS_TXT = 'La nota pesa: completitud 45 %, exactitud 25 %, claridad 15 % y ejemplo 15 %.'
 const NIVELES = { basica: 'Básica', intermedia: 'Intermedia', avanzada: 'Avanzada' }
 
 export default function Entrevistas() {
@@ -157,7 +159,7 @@ function Entrevista() {
         </div>
 
         <div className="chat">
-          {!sesion && !cargando && <p className="muted ent-vacio">Elige la posición y empieza. Las preguntas salen del banco de {porId[conf.posicionId].nombre.toLowerCase()} y cada respuesta se califica con la rúbrica: exactitud, completitud, claridad y ejemplo.</p>}
+          {!sesion && !cargando && <p className="muted ent-vacio">Elige la posición y empieza. Las preguntas salen del banco de {porId[conf.posicionId].nombre.toLowerCase()} y cada respuesta se califica con la rúbrica: completitud (lo que más pesa), exactitud, claridad y ejemplo.</p>}
           {sesion && (
             <>
               <div className="chat-lang">
@@ -169,7 +171,7 @@ function Entrevista() {
                 <div key={i} className="ent-turno">
                   <Mensaje quien={T[sesion.idioma].entrevistador} tipo="bot" pregunta={t.pregunta}>{t.pregunta.texto}</Mensaje>
                   <Mensaje quien={T[sesion.idioma].tu} tipo="me">{t.respuesta}</Mensaje>
-                  <Feedback ev={t.evaluacion} respuestaModelo={t.respuestaModelo} titulo={T[sesion.idioma].feedback} />
+                  <Feedback ev={t.evaluacion} respuestaModelo={t.respuestaModelo} puntosModelo={t.puntosModelo} titulo={T[sesion.idioma].feedback} />
                 </div>
               ))}
               {sesion.preguntaActual && (
@@ -216,11 +218,11 @@ function Respuesta({ placeholder, onEnviar, boton = 'Enviar', ocupado = false })
   )
 }
 
-function Feedback({ ev, respuestaModelo, titulo = 'Feedback' }) {
+function Feedback({ ev, respuestaModelo, puntosModelo, titulo = 'Feedback' }) {
   const [ver, setVer] = useState(false)
   return (
     <div className="msg feedback ent-feedback">
-      <span className="who">{titulo} · {ev.puntaje}/100 {ev.metodo !== 'ia' && <span className="ent-aprox">· aproximado, sin IA</span>}</span>
+      <span className="who" title={PESOS_TXT}>{titulo} · {ev.puntaje}/100 {ev.metodo !== 'ia' && <span className="ent-aprox">· aproximado, sin IA</span>}</span>
       <div className="rubric">
         {Object.entries(CRITERIOS).map(([k, l]) => (
           <div key={k}>
@@ -257,6 +259,12 @@ function Feedback({ ev, respuestaModelo, titulo = 'Feedback' }) {
         <div className="ent-modelo">
           <button className="link-btn small" onClick={() => setVer(!ver)}>{ver ? 'Ocultar' : 'Ver'} respuesta modelo</button>
           {ver && <p className="small">{respuestaModelo}</p>}
+          {ver && puntosModelo?.length > 0 && (
+            <>
+              <p className="small"><strong>Una respuesta completa también incluye:</strong></p>
+              <ul className="small">{puntosModelo.map((x) => <li key={x}>{x}</li>)}</ul>
+            </>
+          )}
         </div>
       )}
     </div>
