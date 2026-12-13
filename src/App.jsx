@@ -15,6 +15,7 @@ import Ofertas from './pages/Ofertas.jsx'
 import Asistente from './pages/Asistente.jsx'
 import { useAppState } from './lib/state.jsx'
 import Onboarding from './pages/Onboarding.jsx'
+import EstadoServidor from './components/EstadoServidor.jsx'
 
 export default function App() {
   const { barraOculta, actualizar, registrado } = useAppState()
@@ -37,10 +38,16 @@ export default function App() {
     return () => document.removeEventListener('keydown', tecla)
   })
 
-  if (!registrado) return <Onboarding />
+  if (!registrado) return (
+    <>
+      <Onboarding />
+      <EstadoServidor />
+    </>
+  )
 
   return (
     <div className={`layout ${barraOculta ? 'sin-barra' : ''}`}>
+      <EstadoServidor />
       <Sidebar mobileOpen={mobileOpen} onNavigate={() => setMobileOpen(false)} />
       {mobileOpen && <div className="backdrop" onClick={() => setMobileOpen(false)} />}
       <div className="main">

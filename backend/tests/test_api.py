@@ -2,6 +2,24 @@ def test_salud(client):
     assert client.get('/api/salud').json() == {'ok': True}
 
 
+def test_estado(client, Sesion, monkeypatch):
+    """Lo que lee el aviso «Cargando… / Listo»: base arriba, Ollama cerrado, Groq configurado."""
+    import httpx
+
+    from app import main
+    from app.config import settings
+
+    def ollama_cerrado(*a, **k):
+        raise httpx.ConnectError('cerrado')
+    monkeypatch.setattr(main, 'engine', Sesion.kw['bind'])
+    monkeypatch.setattr(main.httpx, 'get', ollama_cerrado)
+    monkeypatch.setattr(settings, 'llm_proveedor', 'openai,ollama')
+    monkeypatch.setattr(settings, 'llm_api_key', 'x')
+    e = client.get('/api/estado').json()
+    assert e['servidor'] and e['baseDatos'] and e['iaNube'] and e['ollamaEnCadena']
+    assert e['ollama'] is False
+
+
 # ---------- Catálogo ----------
 
 def test_catalogo(client):

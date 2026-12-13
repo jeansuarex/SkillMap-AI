@@ -4,6 +4,12 @@ Plataforma web que, con agentes de IA, compara una o varias posiciones de inter�
 
 ## Cómo correrlo
 
+**Todo de una vez (Windows):** doble clic en `iniciar.bat`. Abre la página en el navegador y, en ventanas aparte,
+levanta Docker Desktop + PostgreSQL y n8n, Ollama y el backend. Mientras arranca, la página muestra «Cargando…»
+con lo que falta; cuando todo responde dice «¡Listo!». Una tecla en la ventana de inicio apaga la página y el backend.
+
+Solo la página:
+
 ```
 npm install      (solo la primera vez)
 npm run dev

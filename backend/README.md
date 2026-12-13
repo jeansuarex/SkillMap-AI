@@ -58,6 +58,7 @@ tests/                 pytest (incluye comparación exacta con skills.js)
 
 | Grupo | Rutas |
 |---|---|
+| Sistema | `GET /salud`, `GET /estado` (base de datos, IA en la nube y Ollama: lo usa el aviso «Cargando… / Listo») |
 | Catálogo (público) | `GET /posiciones`, `/posiciones/{id}`, `/habilidades`, `/habilidades/{id}` (modal completo), `/posiciones/{id}/preguntas?nivel=&area=&tipo=`, `/posiciones/{id}/recursos`, `/glosario?habilidades=`, `/proximamente` |
 | Plan (público) | `GET /plan/mapa?ids=ds&ids=de`, `GET /plan/ruta?ids=…` |
 | Cuenta | `POST /auth/registro` (mismo flujo del Onboarding), `POST /auth/login` (JSON), `POST /auth/token` (formulario para /docs) |
