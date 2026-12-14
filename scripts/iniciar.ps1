@@ -137,10 +137,14 @@ Start-Oculto 'pagina' 'npm run dev -- --strictPort' $raiz | Out-Null
 for ($s = 0; $s -lt 60 -and -not (Test-Url 'http://localhost:5173'); $s++) { Start-Sleep 1 }
 Start-Process 'http://localhost:5173'
 
-# n8n en otra pestaña, para ver sus flujos mientras se usa la app.
+# n8n en otra pestaña, abierta directo en el flujo de ofertas (si no lo encuentra, en la lista de flujos).
 if ($conN8n) {
     for ($s = 0; $s -lt 30 -and -not (Test-Url 'http://localhost:5678/healthz'); $s++) { Start-Sleep 1 }
-    Start-Process 'http://localhost:5678'
+    $urlN8n = 'http://localhost:5678'
+    $flujo = & docker compose exec -T n8n n8n list:workflow 2>$null |
+        Where-Object { $_ -match '^(\w+)\|SkillMap' } | Select-Object -First 1
+    if ($flujo -match '^(\w+)\|') { $urlN8n = "http://localhost:5678/workflow/$($Matches[1])" }
+    Start-Process $urlN8n
 }
 
 # ---------- 4. Esperar al backend ----------
