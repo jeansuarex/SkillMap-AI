@@ -16,8 +16,8 @@ descritos en [architecture.md](architecture.md#agentes)).
 | **Investigador** | Claude con búsqueda web | Revisó precios de 80 certificaciones |
 
 **Herramientas de apoyo:** MCP (el servidor de SkillMap también está conectado a Claude Code, `.mcp.json`),
-memoria de Claude Code con reglas del proyecto, `CLAUDE.md` y una skill propia (`.claude/skills/`), y la nota de
-pendientes en Obsidian como backlog.
+memoria de Claude Code con reglas del proyecto, `CLAUDE.md` y una skill propia (`.claude/skills/`), y el backlog en
+[GitHub Issues](https://github.com/jeansuarex/SkillMap-AI/issues).
 
 ## Cómo se identifica quién hizo qué
 - Commits hasta el 2026-12-13: los hechos con el agente llevan `Co-Authored-By: Claude Opus 5.5`.
