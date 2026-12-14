@@ -7,6 +7,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). F
 - Specs de la entrega en `docs/specs/`: outcome, architecture, business-rules, api, acceptance-criteria, data-model y ai-log.
 - `CLAUDE.md` y la skill `agregar-habilidad` para trabajar con agentes.
 - `iniciar.bat` abre también una pestaña con n8n (http://localhost:5678) cuando está listo.
+- n8n: la sesión dura un año (antes 7 días), así que no pide iniciar sesión cada vez.
 
 ## 2026-12-14
 ### Cambiado

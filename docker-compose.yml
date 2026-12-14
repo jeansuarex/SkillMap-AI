@@ -30,6 +30,9 @@ services:
       SKILLMAP_API: http://host.docker.internal:8000/api
       SKILLMAP_CLAVE_INGESTA: ${CLAVE_INGESTA:-cambia-esta-clave}
       N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      # La sesión de n8n dura un año (por defecto 7 días): se inicia sesión una vez y no se vuelve a pedir.
+      N8N_USER_MANAGEMENT_JWT_DURATION_HOURS: "8760"
+      N8N_USER_MANAGEMENT_JWT_REFRESH_TIMEOUT_HOURS: "720"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
