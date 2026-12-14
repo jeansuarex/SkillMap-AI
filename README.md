@@ -14,6 +14,8 @@ Proyecto final de Tópicos Especiales II (UTP, 1GS-242, 2026).
 | IA | Groq en la nube → Ollama local → modo sin IA (la app nunca se cae) |
 
 ## Documentación
+**Índice de la entrega** (cada punto de la guía y dónde está): [docs/README.md](docs/README.md)
+
 | Documento | Contenido |
 |---|---|
 | [docs/specs/outcome.md](docs/specs/outcome.md) | Problema, para quién y cómo se mide |
@@ -25,7 +27,7 @@ Proyecto final de Tópicos Especiales II (UTP, 1GS-242, 2026).
 | [docs/specs/ai-log.md](docs/specs/ai-log.md) | AI Development Log: cómo se construyó con agentes |
 | [CHANGELOG.md](CHANGELOG.md) | Historial de cambios |
 | [CLAUDE.md](CLAUDE.md) · [.claude/skills/](.claude/skills/) | Instrucciones y skills para los agentes de desarrollo |
-| [docs/SkillMap_AI_Arquitectura_v2.drawio](docs/SkillMap_AI_Arquitectura_v2.drawio) | Arquitectura original |
+| [docs/arquitectura/original-v2.drawio](docs/arquitectura/original-v2.drawio) | Arquitectura original |
 
 ## Cómo correrlo
 
@@ -46,6 +48,18 @@ El **backend** (FastAPI) está en `backend/`: ver `backend/README.md`. El front 
 PostgreSQL y n8n se levantan con `docker compose up -d` (ver `n8n/README.md`).
 
 ## Estructura
+
+```
+.
+├─ src/                 front (React + Vite), detalle abajo
+├─ backend/             API FastAPI, agentes, RAG, MCP (ver backend/README.md)
+├─ docs/                specs, arquitectura, pruebas, prototipos (índice: docs/README.md)
+├─ n8n/                 flujo de ofertas de Panamá
+├─ scripts/             arranque y exportación de datos
+├─ .claude/skills/      skills para los agentes de desarrollo
+├─ CLAUDE.md · CHANGELOG.md
+└─ iniciar.bat          doble clic: levanta todo
+```
 
 ```
 src/

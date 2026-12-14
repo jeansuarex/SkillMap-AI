@@ -1,6 +1,6 @@
 # Arquitectura
 
-- **Original** (la que se envió al profesor): [`docs/SkillMap_AI_Arquitectura_v2.drawio`](../SkillMap_AI_Arquitectura_v2.drawio)
+- **Original** (la que se envió al profesor): [`docs/arquitectura/original-v2.drawio`](../arquitectura/original-v2.drawio)
 - **Final** (lo que está construido): el diagrama de abajo.
 
 ## Arquitectura final
