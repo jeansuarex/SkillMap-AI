@@ -37,3 +37,8 @@ extend-exclude = ["migraciones/versions"]
 [tool.ruff.lint.flake8-bugbear]
 # FastAPI usa Depends()/Query() en los argumentos a propósito.
 extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Header"]
+
+[tool.uv]
+# Smart App Control de Windows bloquea el _rust.pyd de cryptography 51 («An Application Control
+# policy has blocked this file») y el backend no arranca. La 45 sí la deja cargar.
+constraint-dependencies = ["cryptography<46"]
