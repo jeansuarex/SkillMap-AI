@@ -137,6 +137,12 @@ Start-Oculto 'pagina' 'npm run dev -- --strictPort' $raiz | Out-Null
 for ($s = 0; $s -lt 60 -and -not (Test-Url 'http://localhost:5173'); $s++) { Start-Sleep 1 }
 Start-Process 'http://localhost:5173'
 
+# n8n en otra pestaña, para ver sus flujos mientras se usa la app.
+if ($conN8n) {
+    for ($s = 0; $s -lt 30 -and -not (Test-Url 'http://localhost:5678/healthz'); $s++) { Start-Sleep 1 }
+    Start-Process 'http://localhost:5678'
+}
+
 # ---------- 4. Esperar al backend ----------
 Write-Host '  [4/4] Esperando al backend...'
 $listo = $false

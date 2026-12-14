@@ -32,7 +32,7 @@ Proyecto final de Tópicos Especiales II (UTP, 1GS-242, 2026).
 ## Cómo correrlo
 
 **Todo de una vez (Windows):** doble clic en `iniciar.bat`. En una sola ventana levanta Docker (PostgreSQL y n8n),
-Ollama, el backend y la página, y abre el navegador; la página muestra «Cargando…» hasta que todo responde y luego «¡Listo!».
+Ollama, el backend y la página, y abre el navegador con la app y otra pestaña con n8n; la página muestra «Cargando…» hasta que todo responde y luego «¡Listo!».
 Si algo ya estaba prendido, lo reinicia. Lo que imprime cada servidor queda en `logs/`. Una tecla en la ventana apaga todo.
 
 Solo la página:
