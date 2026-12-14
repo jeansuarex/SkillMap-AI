@@ -16,7 +16,9 @@ Probado en n8n 3.5.5: el flujo se importa y sus nodos cargan. También se puede 
 `docker compose exec n8n n8n import:workflow --input=/flujos/ofertas-panama.json` (en Git Bash, antes `export MSYS_NO_PATHCONV=1`).
 `docker compose` toma `CLAVE_INGESTA` de un `.env` en la raíz (no se sube a Git).
 
-⚠️ Falta correrlo de punta a punta: el backend tiene que escuchar en `--host 0.0.0.0` para que el contenedor lo alcance, y cada corrida gasta 10 búsquedas de SerpApi.
+Comprobado el 2026-12-14: con `iniciar.bat` corriendo, el contenedor de n8n alcanza el backend en
+`host.docker.internal:8000` (Docker Desktop lo redirige; no hace falta `--host 0.0.0.0`). Cada corrida gasta
+10 búsquedas de SerpApi (una por puesto).
 
 ## Próximos flujos
 - Recordatorios de estudio y resumen de progreso por correo.
