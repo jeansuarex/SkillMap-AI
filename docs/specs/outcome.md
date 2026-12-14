@@ -25,6 +25,6 @@ Estudiantes universitarios y profesionales que cambian de área, con pocas horas
 | Evaluación justa | Una respuesta fuera de tema saca 0; una inyección de prompt no da puntos |
 | Calidad | Pruebas y lint en verde en cada push (GitHub Actions) |
 
-## Fuera de alcance (por ahora)
+## Siguiente versión
 Voz (Whisper/TTS), taxonomía ESCO/O*NET, recuperar contraseña y la app móvil. Estaban en la arquitectura original;
 ver [architecture.md](architecture.md).

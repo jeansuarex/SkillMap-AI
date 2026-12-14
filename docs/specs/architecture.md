@@ -83,8 +83,8 @@ flowchart LR
 |---|---|---|
 | Orquestador multiagente genérico | Coordinador + 5 agentes con rol fijo | Cada agente tiene una tarea chica y verificable |
 | Un solo LLM | Cadena Groq → Ollama → sin IA | La demo no puede depender de internet ni del límite gratis de Groq |
-| Voz (Whisper STT · TTS) | No se hizo | Prioridad a entrevistas por texto y evaluación justa |
-| ESCO / O*NET | Catálogo propio (10 puestos, 46 habilidades) revisado por agentes | Más chico y adaptado a Panamá |
+| Voz (Whisper STT · TTS) | Siguiente versión | Primero, que las entrevistas por texto se califiquen bien |
+| ESCO / O*NET | Catálogo propio (10 puestos, 46 habilidades) revisado por agentes; ESCO/O*NET en la siguiente versión | Más chico y adaptado a Panamá |
 | Base de datos sin definir | PostgreSQL + pgvector en Docker, respaldo SQLite | Vectores del RAG en la misma base |
 | — | Servidor MCP propio | Las herramientas sirven a los agentes y a Claude Code |
 | — | RAG | Los agentes responden con el contenido del catálogo, no inventan |
