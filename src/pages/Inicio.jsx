@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '../components/Icon.jsx'
-import { Pendiente } from '../components/EnProceso.jsx'
 import Roadmap from '../components/Roadmap.jsx'
 import ConceptoDelDia from '../components/ConceptoDelDia.jsx'
 import { useAppState } from '../lib/state.jsx'
@@ -131,17 +130,6 @@ export default function Inicio() {
           {[...plan, ...(otra ? [otra] : [])].length > 2 && <span><i className="sw sw-comp" /> Compartidas</span>}
         </div>
         <Roadmap ids={otra ? [...plan, otra] : plan} />
-      </div>
-
-      <div className="card ai-card">
-        <div className="soon-icon"><Icon name="clock" size={20} /></div>
-        <div>
-          <h3>Recomendaciones personalizadas <Pendiente /></h3>
-          <p className="muted">
-            Aquí el orquestador multiagente explicará por qué te conviene cada paso según tu nivel. Por ahora
-            la ruta se calcula con reglas fijas a partir del catálogo de habilidades.
-          </p>
-        </div>
       </div>
     </div>
   )
